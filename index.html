@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IRDST·SIM · Simulador de Redes de Datos y Telefonía</title>
+<meta name="description" content="Simulador visual e interactivo del módulo Infraestructuras de Redes de Datos y Sistemas de Telefonía (1º GM Instalaciones de Telecomunicaciones)">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header id="top">
+  <a class="brand" href="#inicio" title="Inicio">
+    <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="9" fill="none" stroke="#3BE39C" stroke-width="2.5"/><circle cx="12" cy="27" r="3.2" fill="#55A8FF"/><circle cx="28" cy="27" r="3.2" fill="#FFB547"/><circle cx="20" cy="12" r="3.2" fill="#3BE39C"/><path d="M12 27 20 12 28 27Z" fill="none" stroke="#EEF2FA" stroke-width="1.6"/></svg>
+    <span><b>IRDST</b>·SIM</span>
+  </a>
+  <nav id="crumbs"></nav>
+  <div class="tools">
+    <span id="xp" title="Puntos conseguidos al completar misiones">⚡ 0 XP</span>
+    <button id="bra" title="Mapa de RA (R)">RA</button>
+    <button id="bgloss" title="Siglas y fórmulas (G)">Siglas</button>
+    <button id="bhelp" title="Ayuda (?)">?</button>
+  </div>
+  <div class="auth"><img src="img/avatar.webp" alt=""><span>José Luis Guerrero Marín</span></div>
+</header>
+
+<main id="app"></main>
+
+<div id="panel" class="overlay" hidden></div>
+<div id="sgpop"></div>
+<div id="toast"></div>
+
+<footer id="foot">IRDST · 0361 · 1º GM Instalaciones de Telecomunicaciones · <a href="https://github.com/nutshell-electronica/irdst-sim" target="_blank" rel="noopener">código en GitHub</a></footer>
+
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/sims/t01_redes.js"></script>
+<script src="js/sims/t02_cableado.js"></script>
+<script src="js/sims/t03_armario.js"></script>
+<script src="js/sims/t04_ip.js"></script>
+<script src="js/sims/t05_wifi.js"></script>
+<script src="js/sims/t06_prl.js"></script>
+<script src="js/sims/t07_telefonia.js"></script>
+<script src="js/sims/t08_centralita.js"></script>
+<script src="js/sims/t09_proyecto.js"></script>
+<script src="js/sims/t10_mantenimiento.js"></script>
+<script>App.start();</script>
+</body>
+</html>
