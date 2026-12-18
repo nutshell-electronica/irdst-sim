@@ -13,11 +13,11 @@ App.reg({id:"linea",tema:7,order:1,icon:"☎️",title:"La línea analógica por
   el.innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px">
    <svg id="sv" viewBox="0 0 640 300" style="width:100%"></svg>
    <div class="readout" style="text-align:center"><div class="lbl">Polímetro en el PTR</div><div class="note">Pulsa V DC o V AC para medir</div><div class="seg" id="mm" style="margin:6px 0"><button data-m="dc" class="on">V DC</button><button data-m="ac">V AC</button></div>
-    <div id="lcd" style="font:700 40px var(--fm);color:#3BE39C;background:#06120c;border-radius:8px;padding:8px">—</div><div id="ma" class="note"></div></div></div>
+    <div id="lcd" style="font:700 40px var(--fm);color:#4F8A57;background:#FFFFFF;border-radius:8px;padding:8px">—</div><div id="ma" class="note"></div></div></div>
    <div class="ctrls" style="margin-top:8px"><button class="btn pri" id="hk">📞 Descolgar</button><button class="btn" id="rg">🔔 Llamada entrante</button><label class="field"><span class="lbl">Volumen</span><input type="range" id="vol" min="0" max="100" value="35"></label><span class="readout" id="num">Marcado: —</span></div>
    <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start">
     <table class="t" id="kp" style="width:auto"></table>
-    <div><canvas id="osc" width="600" height="140" style="width:100%;background:#06120c;border-radius:10px"></canvas>
+    <div><canvas id="osc" width="600" height="140" style="width:100%;background:#FFFFFF;border-radius:10px"></canvas>
      <div class="explain" id="ex">El teléfono está colgado. Mide la línea con el polímetro en <b>V DC</b>.</div>
      <div class="explain"><b>Pregunta:</b> ¿qué dos frecuencias emite la tecla <b>9</b>? <select id="f1"><option value="">fila</option>${ROWS.map(f=>`<option>${f}</option>`).join("")}</select> + <select id="f2"><option value="">columna</option>${COLS.map(f=>`<option>${f}</option>`).join("")}</select> Hz <button class="btn" id="fq">Comprobar</button> <span id="fr"></span></div></div></div>`;
   const q=s=>el.querySelector(s),ex=h=>q("#ex").innerHTML=h;
@@ -32,16 +32,16 @@ App.reg({id:"linea",tema:7,order:1,icon:"☎️",title:"La línea analógica por
   function meter(){const v=volts();q("#lcd").textContent=(v>0?"":v<0?"−":"")+Math.abs(v).toFixed(1).replace(".",",")+" V";q("#ma").textContent=off?"Bucle cerrado · I ≈ 30 mA":"Bucle abierto · I = 0 mA";
    if(!touched)return;if(!off&&!ring&&mode==="dc")api.done(0);if(off&&mode==="dc"&&!ring)api.done(1);if(ring&&mode==="ac")api.done(2)}
   function draw(){const hs=off?`<g transform="translate(120 70) rotate(-25)">`:`<g transform="translate(70 110)">`;
-   q("#sv").innerHTML=`<rect x="40" y="130" width="140" height="80" rx="14" fill="#2a3352" stroke="#9AA7C4"/>${hs}<path d="M0 0 h120 a14 14 0 0 1 0 28 h-120 a14 14 0 0 1 0 -28z" fill="#3a4568" stroke="#9AA7C4"/></g>
-    <text x="110" y="235" text-anchor="middle" fill="#B7C2DA" font-size="13">teléfono analógico</text>
-    <path d="M180 170 H300" stroke="#FF5D6C" stroke-width="4"/><path d="M180 185 H300" stroke="#3D7BFF" stroke-width="4"/><rect x="300" y="150" width="50" height="55" rx="6" fill="#1a2444" stroke="#FFB547"/><text x="325" y="182" text-anchor="middle" fill="#FFB547" font-size="12" class="mono">PTR</text>
-    <path d="M350 170 H480" stroke="#FF5D6C" stroke-width="4" class="${off?"flow":""}"/><path d="M350 185 H480" stroke="#3D7BFF" stroke-width="4" class="${off?"flow":""}"/><text x="415" y="160" text-anchor="middle" fill="#7E8BA8" font-size="12">par de cobre (bucle)</text>
-    <rect x="480" y="110" width="130" height="140" rx="10" fill="#1f2b4d" stroke="#55A8FF"/><text x="545" y="140" text-anchor="middle" fill="#EEF2FA" font-size="14" font-weight="600">Central</text><text x="545" y="165" text-anchor="middle" fill="#55A8FF" font-size="13" class="mono">−48 V</text>
-    <text x="545" y="195" text-anchor="middle" fill="${ring?"#FFB547":"#7E8BA8"}" font-size="12">${ring?"🔔 75 V AC timbre":off?"tono 425 Hz":"en reposo"}</text>
+   q("#sv").innerHTML=`<rect x="40" y="130" width="140" height="80" rx="14" fill="#D6D2CA" stroke="#696C69"/>${hs}<path d="M0 0 h120 a14 14 0 0 1 0 28 h-120 a14 14 0 0 1 0 -28z" fill="#CFCBC1" stroke="#696C69"/></g>
+    <text x="110" y="235" text-anchor="middle" fill="#3F4340" font-size="13">teléfono analógico</text>
+    <path d="M180 170 H300" stroke="#B8432F" stroke-width="4"/><path d="M180 185 H300" stroke="#3D7BFF" stroke-width="4"/><rect x="300" y="150" width="50" height="55" rx="6" fill="#EFEDE6" stroke="#C08A2B"/><text x="325" y="182" text-anchor="middle" fill="#C08A2B" font-size="12" class="mono">PTR</text>
+    <path d="M350 170 H480" stroke="#B8432F" stroke-width="4" class="${off?"flow":""}"/><path d="M350 185 H480" stroke="#3D7BFF" stroke-width="4" class="${off?"flow":""}"/><text x="415" y="160" text-anchor="middle" fill="#696C69" font-size="12">par de cobre (bucle)</text>
+    <rect x="480" y="110" width="130" height="140" rx="10" fill="#E2DFD8" stroke="#4C6A8C"/><text x="545" y="140" text-anchor="middle" fill="#1F2421" font-size="14" font-weight="600">Central</text><text x="545" y="165" text-anchor="middle" fill="#4C6A8C" font-size="13" class="mono">−48 V</text>
+    <text x="545" y="195" text-anchor="middle" fill="${ring?"#C08A2B":"#696C69"}" font-size="12">${ring?"🔔 75 V AC timbre":off?"tono 425 Hz":"en reposo"}</text>
     ${ring?`<text x="110" y="120" text-anchor="middle" font-size="34" class="blink">🔔</text>`:""}`}
   function kp(){q("#kp").innerHTML=`<tr><th></th>${COLS.map(c=>`<th id="c${c}">${c} Hz</th>`).join("")}</tr>`+KEYS.map((r,i)=>`<tr><th id="r${ROWS[i]}">${ROWS[i]} Hz</th>${r.map(k=>`<td><button class="btn" data-k="${k}" style="width:56px;height:48px;font-size:20px">${k}</button></td>`).join("")}</tr>`).join("");
    q("#kp").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>key(b.dataset.k))}
-  function key(k){const i=KEYS.findIndex(r=>r.includes(k)),j=KEYS[i].indexOf(k);dt=[ROWS[i],COLS[j]];el.querySelectorAll("#kp th").forEach(t=>t.style.color="");q("#r"+ROWS[i]).style.color="#3BE39C";q("#c"+COLS[j]).style.color="#3BE39C";
+  function key(k){const i=KEYS.findIndex(r=>r.includes(k)),j=KEYS[i].indexOf(k);dt=[ROWS[i],COLS[j]];el.querySelectorAll("#kp th").forEach(t=>t.style.color="");q("#r"+ROWS[i]).style.color="#4F8A57";q("#c"+COLS[j]).style.color="#4F8A57";
    play(dt);api.later(()=>{stopTone();dt=[0,0]},180);oscT=performance.now();
    if(!off){ex(`Tecla <b>${k}</b> = ${dt[0]} Hz + ${dt[1]} Hz. (Con el teléfono colgado la central no te oye: descuelga para marcar.)`);return}
    dialed+=k;q("#num").textContent="Marcado: "+dialed;ex(`Tecla <b>${k}</b>: suenan a la vez <b>${dt[0]} Hz</b> (fila) y <b>${dt[1]} Hz</b> (columna). La central reconoce la tecla por esa pareja, aunque haya ruido.`);
@@ -55,9 +55,9 @@ App.reg({id:"linea",tema:7,order:1,icon:"☎️",title:"La línea analógica por
   q("#vol").oninput=()=>{if(gain)gain.gain.value=+q("#vol").value/100*0.25};
   q("#fq").onclick=()=>{if(q("#f1").value==="852"&&q("#f2").value==="1477"){q("#fr").innerHTML='<b class="ok">✓ 852 + 1477 Hz</b>';api.done(3)}else q("#fr").innerHTML='<b class="bad">✗ Pulsa la tecla 9 y mira qué fila y columna se iluminan.</b>'};
   // osciloscopio
-  const og=q("#osc").getContext("2d");api.loop(()=>{og.fillStyle="#06120c";og.fillRect(0,0,600,140);og.strokeStyle="rgba(59,227,156,.15)";for(let x=0;x<600;x+=50){og.beginPath();og.moveTo(x,0);og.lineTo(x,140);og.stroke()}
-   og.strokeStyle="#3BE39C";og.lineWidth=2;og.beginPath();const t=performance.now()/1000;for(let x=0;x<600;x++){const tt=x/600*0.012+t*0.0005;let y=0;if(dt[0])y=Math.sin(2*Math.PI*dt[0]*tt)+Math.sin(2*Math.PI*dt[1]*tt);else if(ring)y=1.8*Math.sin(2*Math.PI*25*(x/600*0.08));else if(off&&tone)y=Math.sin(2*Math.PI*425*tt)*.8;og.lineTo(x,70-y*30)}og.stroke();
-   og.fillStyle="#7E8BA8";og.font="12px JetBrains Mono";og.fillText(dt[0]?`DTMF ${dt[0]} + ${dt[1]} Hz`:ring?"timbre 25 Hz":off&&tone?"tono 425 Hz":"sin señal",8,16)});
+  const og=q("#osc").getContext("2d");api.loop(()=>{og.fillStyle="#FFFFFF";og.fillRect(0,0,600,140);og.strokeStyle="rgba(79,138,87,.15)";for(let x=0;x<600;x+=50){og.beginPath();og.moveTo(x,0);og.lineTo(x,140);og.stroke()}
+   og.strokeStyle="#4F8A57";og.lineWidth=2;og.beginPath();const t=performance.now()/1000;for(let x=0;x<600;x++){const tt=x/600*0.012+t*0.0005;let y=0;if(dt[0])y=Math.sin(2*Math.PI*dt[0]*tt)+Math.sin(2*Math.PI*dt[1]*tt);else if(ring)y=1.8*Math.sin(2*Math.PI*25*(x/600*0.08));else if(off&&tone)y=Math.sin(2*Math.PI*425*tt)*.8;og.lineTo(x,70-y*30)}og.stroke();
+   og.fillStyle="#696C69";og.font="12px 'Courier New'";og.fillText(dt[0]?`DTMF ${dt[0]} + ${dt[1]} Hz`:ring?"timbre 25 Hz":off&&tone?"tono 425 Hz":"sin señal",8,16)});
   draw();kp();meter();
  }});
 
@@ -80,8 +80,8 @@ App.reg({id:"voip",tema:7,order:2,icon:"🌐",title:"Voz sobre IP: cuánto ocupa
   const q=s=>el.querySelector(s);let pkts=[];
   function calc(){n=+q("#n").value;up=+q("#up").value;q("#nv").textContent=n;q("#uv").textContent=up;
    const voz=C[cod]*1000*pt/1000/8,pps=1000/pt,bw=(voz+40)*8*pps/1000,tot=bw*n,max=Math.floor(up/bw);over=tot>up;
-   const W=v=>v*3;let s="",x=10;[["IP 20 B",20,"#55A8FF"],["UDP 8 B",8,"#B48CFF"],["RTP 12 B",12,"#FFB547"],[`voz ${voz} B`,voz,"#3BE39C"]].forEach(p=>{const w=Math.max(W(p[1]),74);s+=`<rect x="${x}" y="10" width="${w}" height="40" rx="4" fill="${p[2]}" opacity=".85"/><text x="${x+w/2}" y="35" text-anchor="middle" font-size="12" fill="#04120B" font-weight="700">${p[0]}</text>`;x+=w+2});
-   s+=`<text x="${x+10}" y="35" font-size="13" fill="#B7C2DA">= ${voz+40} B cada ${pt} ms (${pps} paquetes/s)</text>`;q("#pk").innerHTML=s;
+   const W=v=>v*3;let s="",x=10;[["IP 20 B",20,"#4C6A8C"],["UDP 8 B",8,"#7D5A8C"],["RTP 12 B",12,"#C08A2B"],[`voz ${voz} B`,voz,"#4F8A57"]].forEach(p=>{const w=Math.max(W(p[1]),74);s+=`<rect x="${x}" y="10" width="${w}" height="40" rx="4" fill="${p[2]}" opacity=".85"/><text x="${x+w/2}" y="35" text-anchor="middle" font-size="12" fill="#FFFFFF" font-weight="700">${p[0]}</text>`;x+=w+2});
+   s+=`<text x="${x+10}" y="35" font-size="13" fill="#3F4340">= ${voz+40} B cada ${pt} ms (${pps} paquetes/s)</text>`;q("#pk").innerHTML=s;
    q("#calc").innerHTML=`Voz por paquete = ${C[cod]} kbit/s × ${pt} ms ÷ 8 = <b>${voz} B</b><br>BW llamada = (${voz} + 40) × 8 × ${pps} = <b>${U.fmt(bw,1)} kbit/s</b><br>Total = ${n} × ${U.fmt(bw,1)} = <b class="${over?"bad":"ok"}">${U.fmt(tot,0)} kbit/s</b> de ${up}<br>Caben como máximo <b>${max}</b> llamadas`;
    q("#ex").innerHTML=over?`<b class="bad">✗ Saturado:</b> necesitas ${U.fmt(tot,0)} kbit/s y solo hay ${up}. Los paquetes se acumulan y se pierden: la voz se corta y suena «robótica». Soluciones: más subida, códec G.729 o limitar llamadas en la centralita.`:pt===30?`Con <b>30 ms</b> se envían menos paquetes por segundo (${pps}), así que se gastan menos bytes en cabeceras (40 B por paquete). A cambio, aumenta el retardo y una pérdida se nota más.`:`La ${cod==="G.711"?"G.711 suena como una línea fija pero ocupa mucho":"G.729 comprime mucho la voz (ocupa 3 veces menos que G.711) con una calidad algo menor"}.`;
    if(over)api.done(3);if(pt===30)api.done(2)}
@@ -93,10 +93,10 @@ App.reg({id:"voip",tema:7,order:2,icon:"🌐",title:"Voz sobre IP: cuánto ocupa
   calc();
   // animación tubería
   const pipe=q("#pipe");let acc=0;
-  api.loop(dt=>{acc+=dt*Math.min(n,30)*1.2;while(acc>1){acc--;pkts.push({x:0,y:30+Math.random()*60,c:["#3BE39C","#55A8FF","#FFB547","#B48CFF"][pkts.length%4],drop:over&&Math.random()<Math.min(.6,(n*1-up/((C[cod]*pt/8+40)*8*(1000/pt)/1000))/n)})}
+  api.loop(dt=>{acc+=dt*Math.min(n,30)*1.2;while(acc>1){acc--;pkts.push({x:0,y:30+Math.random()*60,c:["#4F8A57","#4C6A8C","#C08A2B","#7D5A8C"][pkts.length%4],drop:over&&Math.random()<Math.min(.6,(n*1-up/((C[cod]*pt/8+40)*8*(1000/pt)/1000))/n)})}
    pkts.forEach(p=>p.x+=dt*260);pkts=pkts.filter(p=>p.x<860);
-   let s=`<rect x="0" y="20" width="860" height="80" rx="40" fill="#0b1224" stroke="${over?"#FF5D6C":"#3a4a72"}" stroke-width="3"/>`;
-   pkts.forEach(p=>{if(p.drop&&p.x>430){const yy=p.y+(p.x-430)*.4;s+=`<rect x="${p.x}" y="${yy}" width="14" height="8" rx="2" fill="#FF5D6C" opacity="${Math.max(0,1-(p.x-430)/300)}"/>`}else s+=`<rect x="${p.x}" y="${p.y}" width="14" height="8" rx="2" fill="${p.c}"/>`});
-   s+=`<text x="12" y="15" fill="#7E8BA8" font-size="12">centralita →</text><text x="848" y="15" text-anchor="end" fill="#7E8BA8" font-size="12">→ operador SIP</text>`;if(over)s+=`<text x="430" y="116" text-anchor="middle" fill="#FF5D6C" font-size="13" font-weight="700">¡paquetes perdidos!</text>`;pipe.innerHTML=s});
+   let s=`<rect x="0" y="20" width="860" height="80" rx="40" fill="#FBFAF7" stroke="${over?"#B8432F":"#CFCBC1"}" stroke-width="3"/>`;
+   pkts.forEach(p=>{if(p.drop&&p.x>430){const yy=p.y+(p.x-430)*.4;s+=`<rect x="${p.x}" y="${yy}" width="14" height="8" rx="2" fill="#B8432F" opacity="${Math.max(0,1-(p.x-430)/300)}"/>`}else s+=`<rect x="${p.x}" y="${p.y}" width="14" height="8" rx="2" fill="${p.c}"/>`});
+   s+=`<text x="12" y="15" fill="#696C69" font-size="12">centralita →</text><text x="848" y="15" text-anchor="end" fill="#696C69" font-size="12">→ operador SIP</text>`;if(over)s+=`<text x="430" y="116" text-anchor="middle" fill="#B8432F" font-size="13" font-weight="700">¡paquetes perdidos!</text>`;pipe.innerHTML=s});
  }});
 })();

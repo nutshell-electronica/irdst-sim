@@ -2,7 +2,7 @@
 (function(){
 const W={wo:{n:"blanco-naranja",c:"#FF8C2A",s:1},o:{n:"naranja",c:"#FF8C2A"},wg:{n:"blanco-verde",c:"#2FBF5B",s:1},b:{n:"azul",c:"#3D7BFF"},wb:{n:"blanco-azul",c:"#3D7BFF",s:1},g:{n:"verde",c:"#2FBF5B"},wbr:{n:"blanco-marrón",c:"#9A5B2E",s:1},br:{n:"marrón",c:"#9A5B2E"}};
 const NORM={T568B:["wo","o","wg","b","wb","g","wbr","br"],T568A:["wg","g","wo","b","wb","o","wbr","br"]};
-function wireSVG(id,x,y,w=26,h=120){const d=W[id];if(!d)return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#0b1224" stroke="#3a4a72" stroke-dasharray="4 4"/>`;
+function wireSVG(id,x,y,w=26,h=120){const d=W[id];if(!d)return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#FBFAF7" stroke="#CFCBC1" stroke-dasharray="4 4"/>`;
  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${d.s?"#f2f2f2":d.c}"/>${d.s?Array.from({length:Math.floor(h/18)},(_,i)=>`<rect x="${x}" y="${y+6+i*18}" width="${w}" height="8" fill="${d.c}"/>`).join(""):""}`}
 
 /* ================= SIM 3 · CRIMPA Y COMPRUEBA ================= */
@@ -24,10 +24,10 @@ App.reg({id:"crimpado",tema:2,order:1,icon:"🔧",title:"Crimpa el RJ-45 y pása
    <div><div class="lbl" id="lblc">Conector del extremo A</div><svg id="con" viewBox="0 0 420 230" style="width:100%"></svg></div></div>
    <svg id="tst" viewBox="0 0 860 200" style="width:100%;margin-top:8px"></svg><div class="explain" id="ex">Empieza por el extremo A. Consejo: la norma más usada es la <b>T568B</b>.</div>`;
   const ex=h=>pm.querySelector("#ex").innerHTML=h;
-  function drawPal(){const used=ends[cur];pm.querySelector("#pal").innerHTML=Object.keys(W).map((k,i)=>{const u=used.includes(k);return `<g class="w" data-w="${k}" style="cursor:${u?"default":"pointer"};opacity:${u?.25:1}">${wireSVG(k,10+i*51,10,34,110)}<rect x="${8+i*51}" y="8" width="38" height="114" rx="6" fill="none" stroke="${pick===k?"#3BE39C":"transparent"}" stroke-width="3"/><text x="${27+i*51}" y="142" font-size="10" text-anchor="middle" fill="#B7C2DA">${W[k].n.replace("blanco-","bl-")}</text></g>`}).join("")}
-  function drawCon(){const a=ends[cur];let s=`<path d="M40 20h340v150h-40v40h-260v-40h-40z" fill="rgba(200,220,255,.08)" stroke="#9AA7C4" stroke-width="2"/>`;
-   a.forEach((w,i)=>{s+=`<g class="slot" data-i="${i}" style="cursor:pointer">${wireSVG(w,62+i*38,30,28,130)}<rect x="${62+i*38}" y="22" width="28" height="10" fill="#d4af37"/><text x="${76+i*38}" y="185" text-anchor="middle" font-size="16" fill="#EEF2FA" class="mono">${i+1}</text></g>`});
-   s+=`<text x="210" y="222" text-anchor="middle" font-size="12" fill="#7E8BA8">contactos dorados arriba · pestaña hacia abajo · pin 1 a la izquierda</text>`;
+  function drawPal(){const used=ends[cur];pm.querySelector("#pal").innerHTML=Object.keys(W).map((k,i)=>{const u=used.includes(k);return `<g class="w" data-w="${k}" style="cursor:${u?"default":"pointer"};opacity:${u?.25:1}">${wireSVG(k,10+i*51,10,34,110)}<rect x="${8+i*51}" y="8" width="38" height="114" rx="6" fill="none" stroke="${pick===k?"#4F8A57":"transparent"}" stroke-width="3"/><text x="${27+i*51}" y="142" font-size="10" text-anchor="middle" fill="#3F4340">${W[k].n.replace("blanco-","bl-")}</text></g>`}).join("")}
+  function drawCon(){const a=ends[cur];let s=`<path d="M40 20h340v150h-40v40h-260v-40h-40z" fill="rgba(31,36,33,.05)" stroke="#696C69" stroke-width="2"/>`;
+   a.forEach((w,i)=>{s+=`<g class="slot" data-i="${i}" style="cursor:pointer">${wireSVG(w,62+i*38,30,28,130)}<rect x="${62+i*38}" y="22" width="28" height="10" fill="#d4af37"/><text x="${76+i*38}" y="185" text-anchor="middle" font-size="16" fill="#1F2421" class="mono">${i+1}</text></g>`});
+   s+=`<text x="210" y="222" text-anchor="middle" font-size="12" fill="#696C69">contactos dorados arriba · pestaña hacia abajo · pin 1 a la izquierda</text>`;
    pm.querySelector("#con").innerHTML=s;pm.querySelector("#lblc").textContent="Conector del extremo "+cur+" ("+(normOf(a)||"sin norma")+")"}
   const normOf=a=>Object.keys(NORM).find(n=>NORM[n].every((w,i)=>a[i]===w));
   function place(i){if(!pick)return;const a=ends[cur];if(a[i])return;a[i]=pick;pick=null;after()}
@@ -40,12 +40,12 @@ App.reg({id:"crimpado",tema:2,order:1,icon:"🔧",title:"Crimpa el RJ-45 y pása
   pm.querySelector("#clr").onclick=()=>{ends[cur]=Array(8).fill(null);after()};
   pm.querySelector("#cheat").onclick=()=>ex(`<b>T568B</b>: ${NORM.T568B.map((w,i)=>(i+1)+" "+W[w].n).join(" · ")}<br><b>T568A</b>: ${NORM.T568A.map((w,i)=>(i+1)+" "+W[w].n).join(" · ")}`);
   function drawTester(svg,map,lit){// map[i] = lista de pines remotos que se encienden al probar el pin i
-   let s=`<rect x="20" y="20" width="300" height="160" rx="16" fill="#26314f" stroke="#55A8FF"/><text x="170" y="48" text-anchor="middle" fill="#EEF2FA" font-size="15" font-weight="600">TESTER · unidad principal</text>
-   <rect x="540" y="20" width="300" height="160" rx="16" fill="#26314f" stroke="#3BE39C"/><text x="690" y="48" text-anchor="middle" fill="#EEF2FA" font-size="15" font-weight="600">unidad remota</text>
-   <path d="M320 100 C430 40 430 160 540 100" stroke="#9AA7C4" stroke-width="8" fill="none"/>`;
+   let s=`<rect x="20" y="20" width="300" height="160" rx="16" fill="#D6D2CA" stroke="#4C6A8C"/><text x="170" y="48" text-anchor="middle" fill="#1F2421" font-size="15" font-weight="600">TESTER · unidad principal</text>
+   <rect x="540" y="20" width="300" height="160" rx="16" fill="#D6D2CA" stroke="#4F8A57"/><text x="690" y="48" text-anchor="middle" fill="#1F2421" font-size="15" font-weight="600">unidad remota</text>
+   <path d="M320 100 C430 40 430 160 540 100" stroke="#696C69" stroke-width="8" fill="none"/>`;
    for(let i=0;i<8;i++){const on=lit===i;const rem=lit!=null&&map[lit]&&map[lit].includes(i);
-    s+=`<circle cx="${55+i*33}" cy="100" r="12" fill="${on?"#3BE39C":"#13203a"}" stroke="#3BE39C"/><text x="${55+i*33}" y="135" text-anchor="middle" font-size="14" fill="#B7C2DA" class="mono">${i+1}</text>`;
-    s+=`<circle cx="${575+i*33}" cy="100" r="12" fill="${rem?"#3BE39C":"#13203a"}" stroke="#3BE39C"/><text x="${575+i*33}" y="135" text-anchor="middle" font-size="14" fill="#B7C2DA" class="mono">${i+1}</text>`}
+    s+=`<circle cx="${55+i*33}" cy="100" r="12" fill="${on?"#4F8A57":"#EFEDE6"}" stroke="#4F8A57"/><text x="${55+i*33}" y="135" text-anchor="middle" font-size="14" fill="#3F4340" class="mono">${i+1}</text>`;
+    s+=`<circle cx="${575+i*33}" cy="100" r="12" fill="${rem?"#4F8A57":"#EFEDE6"}" stroke="#4F8A57"/><text x="${575+i*33}" y="135" text-anchor="middle" font-size="14" fill="#3F4340" class="mono">${i+1}</text>`}
    svg.innerHTML=s}
   function runTester(svg,map,done){let i=0;drawTester(svg,map,null);const id=api.every(()=>{if(i>=8){clearInterval(id);drawTester(svg,map,null);done&&done();return}drawTester(svg,map,i);i++},550)}
   drawTester(pm.querySelector("#tst"),[],null);
@@ -97,9 +97,9 @@ App.reg({id:"canaleta",tema:2,order:2,icon:"📏",title:"Canaleta, tendido y eti
   const q=s=>P.o.querySelector(s);
   function occ(){const [w,hh]=CAN[q("#cn").value],d=CAB[q("#cb").value],n=+q("#nc").value;q("#nv").textContent=n;
    const Sc=w*hh,Sk=Math.PI*d*d/4,pc=n*Sk/Sc*100;const sc=Math.min(360/w,260/hh),W2=w*sc,H2=hh*sc,x0=210-W2/2,y0=150-H2/2;
-   let s=`<rect x="${x0-6}" y="${y0-6}" width="${W2+12}" height="${H2+12}" rx="4" fill="#e8ecf3"/><rect x="${x0}" y="${y0}" width="${W2}" height="${H2}" fill="#0b1224"/>`;
-   const r=d/2*sc;let placed=0;for(let row=0;placed<n;row++){const y=y0+H2-r-row*2*r*.93;if(y<y0+r*.6)break;for(let c=0;placed<n;c++){const x=x0+r+c*2*r+(row%2?r:0);if(x>x0+W2-r*.9)break;s+=`<circle cx="${x}" cy="${y}" r="${r*.96}" fill="${["#3D7BFF","#2FBF5B","#FF8C2A","#B48CFF"][placed%4]}" stroke="#04120B"/>`;placed++}}
-   const over=placed<n;s+=`<text x="210" y="295" text-anchor="middle" font-size="13" fill="#B7C2DA">sección de la canaleta (${w}×${hh} mm)</text>`;q("#cs").innerHTML=s;
+   let s=`<rect x="${x0-6}" y="${y0-6}" width="${W2+12}" height="${H2+12}" rx="4" fill="#e8ecf3"/><rect x="${x0}" y="${y0}" width="${W2}" height="${H2}" fill="#FBFAF7"/>`;
+   const r=d/2*sc;let placed=0;for(let row=0;placed<n;row++){const y=y0+H2-r-row*2*r*.93;if(y<y0+r*.6)break;for(let c=0;placed<n;c++){const x=x0+r+c*2*r+(row%2?r:0);if(x>x0+W2-r*.9)break;s+=`<circle cx="${x}" cy="${y}" r="${r*.96}" fill="${["#3D7BFF","#2FBF5B","#FF8C2A","#7D5A8C"][placed%4]}" stroke="#FFFFFF"/>`;placed++}}
+   const over=placed<n;s+=`<text x="210" y="295" text-anchor="middle" font-size="13" fill="#3F4340">sección de la canaleta (${w}×${hh} mm)</text>`;q("#cs").innerHTML=s;
    const cls=pc>50||over?"bad":pc>40?"warnc":"ok";
    q("#ro").innerHTML=`S canal = ${w}·${hh} = <b>${Sc}</b> mm²<br>S cable = π·${U.fmt(d)}²/4 = <b>${U.fmt(Sk,1)}</b> mm²<br>Ocupación = ${n}·${U.fmt(Sk,1)} / ${Sc} = <b class="${cls}">${U.fmt(pc,1)} %</b><br><span class="${cls}">${over?"✗ ¡No caben físicamente!":pc>50?"✗ Demasiado llena: los cables se dañan y no cabrán ampliaciones.":pc>40?"⚠ Por encima del 40 % recomendado.":"✓ Ocupación correcta: queda sitio para ampliar."}</span>`;
    if(pc>=30&&pc<=40&&!over)api.done(0)}
@@ -111,12 +111,12 @@ App.reg({id:"canaleta",tema:2,order:2,icon:"📏",title:"Canaleta, tendido y eti
    <svg id="cv" viewBox="0 0 640 330" style="width:100%"></svg><div class="explain" id="cex"></div>`;
   function curv(){const d=+P.c.querySelector("#dd").value,R=+P.c.querySelector("#rr").value,mn=4*d;P.c.querySelector("#dv").textContent=U.fmt(d);P.c.querySelector("#rv").textContent=R;
    const sc=3,cx=200,cy=260,rr=R*sc;const bad=R<mn;
-   let s=`<path d="M60 ${cy-rr} H${cx} A${rr} ${rr} 0 0 1 ${cx+rr} ${cy}" transform="translate(0 0)" fill="none" stroke="${bad?"#FF5D6C":"#3D7BFF"}" stroke-width="${d*sc}" stroke-linecap="round"/>`;
-   s+=`<path d="M60 ${cy-rr} H${cx} A${rr} ${rr} 0 0 1 ${cx+rr} ${cy} V320" fill="none" stroke="${bad?"#FF5D6C":"#3D7BFF"}" stroke-width="${d*sc}"/>`;
-   s+=`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-rr}" stroke="#FFB547" stroke-dasharray="5 5"/><circle cx="${cx}" cy="${cy}" r="4" fill="#FFB547"/><text x="${cx+8}" y="${cy-rr/2}" fill="#FFB547" font-size="16" class="mono">R = ${R} mm</text>`;
-   s+=`<circle cx="${cx}" cy="${cy}" r="${mn*sc}" fill="none" stroke="#3BE39C" stroke-dasharray="3 6" opacity=".7"/><text x="${cx-mn*sc}" y="${cy+18}" fill="#3BE39C" font-size="12" class="mono">mínimo 4·D</text>`;
-   if(bad)s+=`<text x="430" y="80" fill="#FF5D6C" font-size="22" font-weight="700">✗ ¡Demasiado doblado!</text><text x="430" y="105" fill="#FF8A95" font-size="14">Los pares se deforman y pierden</text><text x="430" y="124" fill="#FF8A95" font-size="14">sus características (diafonía).</text>`;
-   else s+=`<text x="430" y="80" fill="#3BE39C" font-size="22" font-weight="700">✓ Curva aceptable</text>`;
+   let s=`<path d="M60 ${cy-rr} H${cx} A${rr} ${rr} 0 0 1 ${cx+rr} ${cy}" transform="translate(0 0)" fill="none" stroke="${bad?"#B8432F":"#3D7BFF"}" stroke-width="${d*sc}" stroke-linecap="round"/>`;
+   s+=`<path d="M60 ${cy-rr} H${cx} A${rr} ${rr} 0 0 1 ${cx+rr} ${cy} V320" fill="none" stroke="${bad?"#B8432F":"#3D7BFF"}" stroke-width="${d*sc}"/>`;
+   s+=`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-rr}" stroke="#C08A2B" stroke-dasharray="5 5"/><circle cx="${cx}" cy="${cy}" r="4" fill="#C08A2B"/><text x="${cx+8}" y="${cy-rr/2}" fill="#C08A2B" font-size="16" class="mono">R = ${R} mm</text>`;
+   s+=`<circle cx="${cx}" cy="${cy}" r="${mn*sc}" fill="none" stroke="#4F8A57" stroke-dasharray="3 6" opacity=".7"/><text x="${cx-mn*sc}" y="${cy+18}" fill="#4F8A57" font-size="12" class="mono">mínimo 4·D</text>`;
+   if(bad)s+=`<text x="430" y="80" fill="#B8432F" font-size="22" font-weight="700">✗ ¡Demasiado doblado!</text><text x="430" y="105" fill="#C0392B" font-size="14">Los pares se deforman y pierden</text><text x="430" y="124" fill="#C0392B" font-size="14">sus características (diafonía).</text>`;
+   else s+=`<text x="430" y="80" fill="#4F8A57" font-size="22" font-weight="700">✓ Curva aceptable</text>`;
    P.c.querySelector("#cv").innerHTML=s;
    P.c.querySelector("#cex").innerHTML=`Radio mínimo = 4 · D = 4 · ${U.fmt(d)} = <b>${U.fmt(mn,1)} mm</b>. Tu curva: <b class="${bad?"bad":"ok"}">${R} mm</b>. En la práctica, al pasar por esquinas y cajas, usa curvas amplias y nunca dobles el cable en ángulo recto.`;
    if(Math.abs(d-6.2)<.05&&R>=Math.ceil(mn)&&R<=Math.ceil(mn)+1)api.done(2)}
@@ -126,15 +126,15 @@ App.reg({id:"canaleta",tema:2,order:2,icon:"📏",title:"Canaleta, tendido y eti
   P.p.innerHTML=`<p>Plano de la planta 1. El armario es el <b>1A</b> (planta 1, armario A) y todas las tomas van al <b>panel A</b>. La «distancia» es lo que mide el recorrido de la canaleta. Pulsa cada toma.</p>
    <svg id="pl" viewBox="0 0 860 420" style="width:100%"></svg><div class="two"><div class="readout" id="pr">Pulsa una toma del plano.</div>
    <div class="explain"><b>Etiqueta:</b> escribe la etiqueta fs-an completa de la toma <b>marcada en ámbar</b> (puerto 07 del panel A):<div class="ctrls" style="margin:8px 0 0"><input type="text" id="lab" placeholder="?" style="width:120px"><button class="btn" id="lb">Comprobar</button><span id="lr"></span></div></div></div>`;
-  let s=`<rect x="20" y="20" width="820" height="380" rx="8" fill="none" stroke="#9AA7C4" stroke-width="3"/><line x1="560" y1="20" x2="560" y2="240" stroke="#9AA7C4" stroke-width="3"/><line x1="20" y1="240" x2="430" y2="240" stroke="#9AA7C4" stroke-width="3"/>
-   <path d="M60 60 H800 V370 H60 Z" fill="none" stroke="#FFB547" stroke-width="6" opacity=".35"/><text x="70" y="52" fill="#FFB547" font-size="12" class="mono">canaleta perimetral</text>
-   <g transform="translate(60 210)"><rect x="-22" y="-28" width="44" height="56" rx="4" fill="#4a3a16" stroke="#FFB547" stroke-width="2"/><text y="6" text-anchor="middle" fill="#EEF2FA" font-size="13" font-weight="700">1A</text></g>`;
-  T.forEach(t=>s+=`<g class="tm" data-id="${t.id}" style="cursor:pointer" transform="translate(${t.x} ${t.y})"><rect x="-18" y="-14" width="36" height="28" rx="4" fill="${t.id==="A07"?"#4a3a16":"#1a2444"}" stroke="#55A8FF" stroke-width="2"/><text y="5" text-anchor="middle" font-size="11" fill="#EEF2FA" class="mono">${t.id}</text></g>`);
-  s+=`<g transform="translate(520 330)"><rect x="-18" y="-14" width="36" height="28" rx="4" fill="#4a3a16" stroke="#FFB547" stroke-width="3"/><text y="5" text-anchor="middle" font-size="11" fill="#FFB547" class="mono">??</text></g>`;
+  let s=`<rect x="20" y="20" width="820" height="380" rx="8" fill="none" stroke="#696C69" stroke-width="3"/><line x1="560" y1="20" x2="560" y2="240" stroke="#696C69" stroke-width="3"/><line x1="20" y1="240" x2="430" y2="240" stroke="#696C69" stroke-width="3"/>
+   <path d="M60 60 H800 V370 H60 Z" fill="none" stroke="#C08A2B" stroke-width="6" opacity=".35"/><text x="70" y="52" fill="#C08A2B" font-size="12" class="mono">canaleta perimetral</text>
+   <g transform="translate(60 210)"><rect x="-22" y="-28" width="44" height="56" rx="4" fill="#F6EFD9" stroke="#C08A2B" stroke-width="2"/><text y="6" text-anchor="middle" fill="#1F2421" font-size="13" font-weight="700">1A</text></g>`;
+  T.forEach(t=>s+=`<g class="tm" data-id="${t.id}" style="cursor:pointer" transform="translate(${t.x} ${t.y})"><rect x="-18" y="-14" width="36" height="28" rx="4" fill="${t.id==="A07"?"#F6EFD9":"#EFEDE6"}" stroke="#4C6A8C" stroke-width="2"/><text y="5" text-anchor="middle" font-size="11" fill="#1F2421" class="mono">${t.id}</text></g>`);
+  s+=`<g transform="translate(520 330)"><rect x="-18" y="-14" width="36" height="28" rx="4" fill="#F6EFD9" stroke="#C08A2B" stroke-width="3"/><text y="5" text-anchor="middle" font-size="11" fill="#C08A2B" class="mono">??</text></g>`;
   P.p.querySelector("#pl").innerHTML=s;
   P.p.querySelector("#pl").onclick=e=>{const g=e.target.closest(".tm");if(!g)return;const t=T.find(x=>x.id===g.dataset.id),L=t.d+0.5+4,bad=L>90;
    P.p.querySelector("#pr").innerHTML=`Toma <b>${t.id}</b> → etiqueta del cable <b>1A-${t.id}</b><br>Distancia medida: ${t.d} m<br>L = ${t.d} + 0,5 + 4 = <b class="${bad?"bad":"ok"}">${U.fmt(L,1)} m</b><br>${bad?'<b class="bad">✗ Supera los 90 m del enlace permanente. Solución: acercar un armario secundario o reubicar la toma.</b>':'<span class="ok">✓ Dentro de los 90 m.</span>'}`;
-   g.querySelector("rect").setAttribute("stroke",bad?"#FF5D6C":"#3BE39C");if(bad)api.done(3)};
+   g.querySelector("rect").setAttribute("stroke",bad?"#B8432F":"#4F8A57");if(bad)api.done(3)};
   P.p.querySelector("#lb").onclick=()=>{const v=P.p.querySelector("#lab").value.trim().toUpperCase().replace(/\s/g,"");if(v==="1A-A07"){P.p.querySelector("#lr").innerHTML='<b class="ok">✓ 1A-A07: planta 1, armario A, panel A, puerto 07.</b>';api.done(4)}else P.p.querySelector("#lr").innerHTML='<b class="bad">✗ Formato: planta + armario, guion, panel + puerto con 2 cifras.</b>'};
  }});
 })();

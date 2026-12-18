@@ -21,16 +21,16 @@ RA: {
   ce:{a:"Identificar riesgos y su peligrosidad",b:"Identificar las causas más frecuentes de accidentes",c:"Describir elementos de seguridad y EPI",d:"Relacionar manipulación con medidas de protección",e:"Operar máquinas respetando las normas",f:"Identificar fuentes de contaminación",g:"Clasificar residuos para su retirada selectiva",h:"Valorar el orden y la limpieza"}}
 },
 TEMAS: [
- {n:1,t:"Redes de datos de área local",c:"#55A8FF",ra:["RA1"],h:8,ico:"🌐",d:"Qué es una red, cómo viajan los datos, topologías, medios de transmisión y para qué sirve cada equipo."},
- {n:2,t:"Canalizaciones y cableado",c:"#3BE39C",ra:["RA2"],h:18,ico:"🧵",d:"Del plano a la toma: canaletas, tendido, etiquetado, normas de color y pruebas del cableado."},
- {n:3,t:"Infraestructuras de red: el armario",c:"#FFB547",ra:["RA3"],h:24,ico:"🗄️",d:"Distribuir el rack, ventilar, parchear, fibra óptica y alimentación eléctrica del armario."},
- {n:4,t:"Equipos en la red",c:"#B48CFF",ra:["RA3"],h:18,ico:"🖥️",d:"Configurar equipos: direcciones IP, máscara, puerta de enlace, DHCP, diagnóstico y compartición."},
- {n:5,t:"Redes inalámbricas",c:"#5EEAD4",ra:["RA4"],h:20,ico:"📶",d:"Dónde poner el punto de acceso, canales, antenas, presupuesto de enlace y medida de la señal."},
- {n:6,t:"Prevención de riesgos y medio ambiente",c:"#FF5D6C",ra:["RA9"],h:10,ico:"⛑️",d:"Riesgos de nuestras tareas, EPI, cinco reglas de oro, orden y limpieza y gestión de residuos."},
- {n:7,t:"Redes de telefonía",c:"#FFB547",ra:["RA5","RA6"],h:18,ico:"☎️",d:"La línea analógica por dentro, tonos y DTMF, RDSI, ADSL, fibra y voz sobre IP."},
- {n:8,t:"Centralitas telefónicas",c:"#55A8FF",ra:["RA5"],h:10,ico:"🔀",d:"Tipos de centralitas, bloques funcionales, interfaces FXS/FXO, servicios integrados y asociados."},
- {n:9,t:"Proyecto e instalación de PBX",c:"#3BE39C",ra:["RA6","RA7"],h:14,ico:"📐",d:"Dimensionar las líneas, elegir equipos, hacer el esquema y el presupuesto de una instalación."},
- {n:10,t:"Programación y mantenimiento",c:"#B48CFF",ra:["RA7","RA8"],h:12,ico:"🛠️",d:"Programar extensiones y servicios, y localizar y reparar averías con método."}
+ {n:1,t:"Redes de datos de área local",c:"#4C6A8C",ra:["RA1"],h:8,ico:"🌐",d:"Qué es una red, cómo viajan los datos, topologías, medios de transmisión y para qué sirve cada equipo."},
+ {n:2,t:"Canalizaciones y cableado",c:"#4F8A57",ra:["RA2"],h:18,ico:"🧵",d:"Del plano a la toma: canaletas, tendido, etiquetado, normas de color y pruebas del cableado."},
+ {n:3,t:"Infraestructuras de red: el armario",c:"#C08A2B",ra:["RA3"],h:24,ico:"🗄️",d:"Distribuir el rack, ventilar, parchear, fibra óptica y alimentación eléctrica del armario."},
+ {n:4,t:"Equipos en la red",c:"#7D5A8C",ra:["RA3"],h:18,ico:"🖥️",d:"Configurar equipos: direcciones IP, máscara, puerta de enlace, DHCP, diagnóstico y compartición."},
+ {n:5,t:"Redes inalámbricas",c:"#2E8B8B",ra:["RA4"],h:20,ico:"📶",d:"Dónde poner el punto de acceso, canales, antenas, presupuesto de enlace y medida de la señal."},
+ {n:6,t:"Prevención de riesgos y medio ambiente",c:"#B8432F",ra:["RA9"],h:10,ico:"⛑️",d:"Riesgos de nuestras tareas, EPI, cinco reglas de oro, orden y limpieza y gestión de residuos."},
+ {n:7,t:"Redes de telefonía",c:"#C08A2B",ra:["RA5","RA6"],h:18,ico:"☎️",d:"La línea analógica por dentro, tonos y DTMF, RDSI, ADSL, fibra y voz sobre IP."},
+ {n:8,t:"Centralitas telefónicas",c:"#4C6A8C",ra:["RA5"],h:10,ico:"🔀",d:"Tipos de centralitas, bloques funcionales, interfaces FXS/FXO, servicios integrados y asociados."},
+ {n:9,t:"Proyecto e instalación de PBX",c:"#4F8A57",ra:["RA6","RA7"],h:14,ico:"📐",d:"Dimensionar las líneas, elegir equipos, hacer el esquema y el presupuesto de una instalación."},
+ {n:10,t:"Programación y mantenimiento",c:"#7D5A8C",ra:["RA7","RA8"],h:12,ico:"🛠️",d:"Programar extensiones y servicios, y localizar y reparar averías con método."}
 ],
 /* Siglas: k sigla, x desarrollo, es significado, f fórmula */
 GL: [

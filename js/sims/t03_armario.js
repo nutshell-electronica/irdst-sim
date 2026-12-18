@@ -1,14 +1,14 @@
 /* Tema 3 · Infraestructuras de red: el armario (RA3) */
 (function(){
 const EL={
- fan:{n:"Bandeja de ventilación",u:1,c:"#5EEAD4",heat:0,ico:"❄"},
+ fan:{n:"Bandeja de ventilación",u:1,c:"#2E8B8B",heat:0,ico:"❄"},
  fib:{n:"Bandeja de fibra óptica",u:1,c:"#FF8C2A",heat:0,ico:"◎"},
- pp:{n:"Patch panel 24 puertos",u:1,c:"#9AA7C4",heat:0,ico:"▦"},
- gd:{n:"Guía pasacables",u:1,c:"#596685",heat:0,ico:"≡"},
- sw:{n:"Switch 24 puertos",u:1,c:"#3BE39C",heat:6,ico:"⇄"},
- rt:{n:"Router",u:1,c:"#B48CFF",heat:4,ico:"⤧"},
- pdu:{n:"Regleta PDU",u:1,c:"#FFB547",heat:0,ico:"⏻"},
- sai:{n:"SAI (2 U)",u:2,c:"#FF5D6C",heat:5,ico:"🔋"}
+ pp:{n:"Patch panel 24 puertos",u:1,c:"#696C69",heat:0,ico:"▦"},
+ gd:{n:"Guía pasacables",u:1,c:"#A8A59C",heat:0,ico:"≡"},
+ sw:{n:"Switch 24 puertos",u:1,c:"#4F8A57",heat:6,ico:"⇄"},
+ rt:{n:"Router",u:1,c:"#7D5A8C",heat:4,ico:"⤧"},
+ pdu:{n:"Regleta PDU",u:1,c:"#C08A2B",heat:0,ico:"⏻"},
+ sai:{n:"SAI (2 U)",u:2,c:"#B8432F",heat:5,ico:"🔋"}
 };
 const NU=12,UH=34,X0=70,Y0=30,RW=330;
 App.reg({id:"armario",tema:3,order:1,icon:"🗄️",title:"Monta el armario de comunicaciones",
@@ -28,16 +28,16 @@ App.reg({id:"armario",tema:3,order:1,icon:"🗄️",title:"Monta el armario de c
   let slots=Array(NU).fill(null),pick=null;// slots[0] = U12 (arriba)
   const posOf=k=>slots.indexOf(k);
   function list(){el.querySelector("#lst").innerHTML=Object.entries(EL).map(([k,e])=>{const placed=posOf(k)>=0;return `<div class="chipbtn ${pick===k?"sel":""}" data-k="${k}" style="margin-bottom:6px;text-align:left;opacity:${placed?.35:1};border-left:6px solid ${e.c}"><b>${e.ico}</b> ${e.n}</div>`}).join("")}
-  function draw(){let s=`<rect x="${X0-22}" y="${Y0-14}" width="${RW+44}" height="${NU*UH+28}" rx="8" fill="#1a2238" stroke="#3a4a72" stroke-width="3"/>`;
-   for(let i=0;i<NU;i++){const y=Y0+i*UH;s+=`<g class="u" data-i="${i}" style="cursor:pointer"><rect x="${X0}" y="${y}" width="${RW}" height="${UH-2}" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.08)"/><text x="${X0-10}" y="${y+21}" text-anchor="end" font-size="12" fill="#7E8BA8" class="mono">${NU-i}U</text><circle cx="${X0+8}" cy="${y+UH/2}" r="3" fill="#4a5578"/><circle cx="${X0+RW-8}" cy="${y+UH/2}" r="3" fill="#4a5578"/></g>`}
+  function draw(){let s=`<rect x="${X0-22}" y="${Y0-14}" width="${RW+44}" height="${NU*UH+28}" rx="8" fill="#EFEDE6" stroke="#CFCBC1" stroke-width="3"/>`;
+   for(let i=0;i<NU;i++){const y=Y0+i*UH;s+=`<g class="u" data-i="${i}" style="cursor:pointer"><rect x="${X0}" y="${y}" width="${RW}" height="${UH-2}" fill="rgba(31,36,33,.03)" stroke="rgba(31,36,33,.08)"/><text x="${X0-10}" y="${y+21}" text-anchor="end" font-size="12" fill="#696C69" class="mono">${NU-i}U</text><circle cx="${X0+8}" cy="${y+UH/2}" r="3" fill="#A8A59C"/><circle cx="${X0+RW-8}" cy="${y+UH/2}" r="3" fill="#A8A59C"/></g>`}
    const done=new Set();slots.forEach((k,i)=>{if(!k||done.has(k))return;done.add(k);const e=EL[k],y=Y0+i*UH,h=e.u*UH-2;
-    s+=`<g class="it" data-k="${k}" style="cursor:pointer"><rect x="${X0+14}" y="${y}" width="${RW-28}" height="${h}" rx="4" fill="#0f1730" stroke="${e.c}" stroke-width="2"/>`;
-    if(k==="pp"||k==="sw")for(let j=0;j<12;j++)s+=`<rect x="${X0+110+j*16}" y="${y+9}" width="11" height="${h-18}" rx="2" fill="${k==="sw"?"#123a2a":"#2a3352"}" stroke="${e.c}" stroke-width=".6"/>`;
+    s+=`<g class="it" data-k="${k}" style="cursor:pointer"><rect x="${X0+14}" y="${y}" width="${RW-28}" height="${h}" rx="4" fill="#F3F1EC" stroke="${e.c}" stroke-width="2"/>`;
+    if(k==="pp"||k==="sw")for(let j=0;j<12;j++)s+=`<rect x="${X0+110+j*16}" y="${y+9}" width="11" height="${h-18}" rx="2" fill="${k==="sw"?"#E3ECE1":"#D6D2CA"}" stroke="${e.c}" stroke-width=".6"/>`;
     if(k==="fan")for(let j=0;j<4;j++)s+=`<circle cx="${X0+200+j*30}" cy="${y+h/2}" r="11" fill="none" stroke="${e.c}"/><path d="M${X0+200+j*30-7} ${y+h/2}h14M${X0+200+j*30} ${y+h/2-7}v14" stroke="${e.c}" class="blink"/>`;
     s+=`<text x="${X0+24}" y="${y+h/2+5}" font-size="13" fill="${e.c}" font-weight="600">${e.ico} ${k==="pp"||k==="sw"?e.n.split(" ")[0]:e.n}</text></g>`});
    // aire caliente
-   const T=temp();s+=`<text x="${X0+RW+30}" y="${Y0+10}" font-size="12" fill="#FF8A95">aire</text><text x="${X0+RW+30}" y="${Y0+24}" font-size="12" fill="#FF8A95">caliente ↑</text>`;
-   s+=`<rect x="${X0+RW+30}" y="${Y0+40}" width="16" height="${NU*UH-60}" rx="8" fill="url(#tg)"/><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T>32?"#FF5D6C":"#FFB547"}"/><stop offset="1" stop-color="#55A8FF"/></linearGradient></defs>`;
+   const T=temp();s+=`<text x="${X0+RW+30}" y="${Y0+10}" font-size="12" fill="#C0392B">aire</text><text x="${X0+RW+30}" y="${Y0+24}" font-size="12" fill="#C0392B">caliente ↑</text>`;
+   s+=`<rect x="${X0+RW+30}" y="${Y0+40}" width="16" height="${NU*UH-60}" rx="8" fill="url(#tg)"/><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T>32?"#B8432F":"#C08A2B"}"/><stop offset="1" stop-color="#4C6A8C"/></linearGradient></defs>`;
    el.querySelector("#rk").innerHTML=s;rules()}
   function temp(){let h=0;Object.keys(EL).forEach(k=>{if(posOf(k)>=0)h+=EL[k].heat});const f=posOf("fan");let t=24+h*1.0;if(f===0)t-=12;else if(f>0)t-=4;return t}
   function rules(){const p=posOf,allIn=Object.keys(EL).every(k=>p(k)>=0);
@@ -66,12 +66,12 @@ App.reg({id:"armario",tema:3,order:1,icon:"🗄️",title:"Monta el armario de c
   pp.innerHTML=`<div class="ctrls"><div class="readout"><b>Hoja de trabajo</b> · ${ORDER.map(o=>`toma <b>${o[0]}</b> (${o[1]}) → switch puerto <b>${o[2]}</b>`).join(" · ")}</div><button class="btn" id="pc">Quitar latiguillos</button></div>
    <svg id="ps" viewBox="0 0 860 330" style="width:100%"></svg><div class="explain" id="pex">Pulsa un puerto del patch panel (arriba) y después un puerto del switch (abajo).</div>`;
   let cords=[],sel=null;const PX=i=>150+i*70;
-  function pdraw(){let s=`<rect x="100" y="30" width="660" height="70" rx="6" fill="#1a2238" stroke="#9AA7C4"/><text x="110" y="24" fill="#9AA7C4" font-size="13" class="mono">PATCH PANEL · panel A</text>
-   <rect x="100" y="135" width="660" height="40" rx="4" fill="#141b30" stroke="#596685"/><text x="430" y="160" text-anchor="middle" fill="#7E8BA8" font-size="13">guía pasacables</text>
-   <rect x="100" y="210" width="660" height="70" rx="6" fill="#102a22" stroke="#3BE39C"/><text x="110" y="300" fill="#3BE39C" font-size="13" class="mono">SWITCH</text>`;
-   for(let i=0;i<9;i++){const x=PX(i),lab="A0"+(i+1);s+=`<g class="pp" data-i="${i}" style="cursor:pointer"><rect x="${x-18}" y="45" width="36" height="30" rx="3" fill="${sel===i?"#3BE39C":"#0b1224"}" stroke="#9AA7C4"/><text x="${x}" y="92" text-anchor="middle" font-size="12" fill="#EEF2FA" class="mono">${lab}</text></g>`;
-    s+=`<g class="swp" data-i="${i}" style="cursor:pointer"><rect x="${x-18}" y="225" width="36" height="30" rx="3" fill="#0b1224" stroke="#3BE39C"/><text x="${x}" y="272" text-anchor="middle" font-size="12" fill="#EEF2FA" class="mono">${i+1}</text></g>`}
-   cords.forEach(([a,b],k)=>{const x1=PX(a),x2=PX(b);s+=`<path d="M${x1} 75 C${x1} 155 ${x2} 155 ${x2} 225" stroke="${["#FFB547","#55A8FF","#FF5D6C","#B48CFF","#5EEAD4"][k%5]}" stroke-width="7" fill="none" stroke-linecap="round" opacity=".9"/>`});
+  function pdraw(){let s=`<rect x="100" y="30" width="660" height="70" rx="6" fill="#EFEDE6" stroke="#696C69"/><text x="110" y="24" fill="#696C69" font-size="13" class="mono">PATCH PANEL · panel A</text>
+   <rect x="100" y="135" width="660" height="40" rx="4" fill="#F1EFEA" stroke="#A8A59C"/><text x="430" y="160" text-anchor="middle" fill="#696C69" font-size="13">guía pasacables</text>
+   <rect x="100" y="210" width="660" height="70" rx="6" fill="#E9EDE8" stroke="#4F8A57"/><text x="110" y="300" fill="#4F8A57" font-size="13" class="mono">SWITCH</text>`;
+   for(let i=0;i<9;i++){const x=PX(i),lab="A0"+(i+1);s+=`<g class="pp" data-i="${i}" style="cursor:pointer"><rect x="${x-18}" y="45" width="36" height="30" rx="3" fill="${sel===i?"#4F8A57":"#FBFAF7"}" stroke="#696C69"/><text x="${x}" y="92" text-anchor="middle" font-size="12" fill="#1F2421" class="mono">${lab}</text></g>`;
+    s+=`<g class="swp" data-i="${i}" style="cursor:pointer"><rect x="${x-18}" y="225" width="36" height="30" rx="3" fill="#FBFAF7" stroke="#4F8A57"/><text x="${x}" y="272" text-anchor="middle" font-size="12" fill="#1F2421" class="mono">${i+1}</text></g>`}
+   cords.forEach(([a,b],k)=>{const x1=PX(a),x2=PX(b);s+=`<path d="M${x1} 75 C${x1} 155 ${x2} 155 ${x2} 225" stroke="${["#C08A2B","#4C6A8C","#B8432F","#7D5A8C","#2E8B8B"][k%5]}" stroke-width="7" fill="none" stroke-linecap="round" opacity=".9"/>`});
    pp.querySelector("#ps").innerHTML=s}
   function pcheck(){const ok=ORDER.every(o=>cords.some(([a,b])=>"A0"+(a+1)===o[0]&&b+1===o[2]));const extra=cords.length>ORDER.length;
    if(ok&&!extra){api.done(3);if(!errs)api.done(4);pp.querySelector("#pex").innerHTML="✓ Hoja de trabajo completada"+(errs?" (con "+errs+" error(es) por el camino: repite para hacerlo a la primera).":" a la primera.")+" Fíjate en que los latiguillos van cortos y sin cruzarse: así se localiza cualquier puerto de un vistazo. Después se etiqueta cada latiguillo con su toma."}

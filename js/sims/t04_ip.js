@@ -22,12 +22,12 @@ App.reg({id:"ip",tema:4,order:1,icon:"🖥️",title:"Direcciones IP, máscara y
   const PCS={PC1:{ip:"192.168.1.10",c:24,gw:"192.168.1.1",dhcp:false,pos:[90,70]},PC2:{ip:"192.168.2.20",c:24,gw:"192.168.1.1",dhcp:false,pos:[90,240]},PC5:{ip:"192.168.1.50",c:24,gw:"192.168.1.1",dhcp:false,pos:[210,340]},
    PC3:{ip:"192.168.1.10",c:24,gw:"192.168.1.1",dhcp:false,pos:[410,330]},PC4:{ip:"192.168.1.40",c:24,gw:"",dhcp:false,pos:[620,310]}};
   const RT={ip:"192.168.1.1",c:24,pos:[560,90]},SW=[330,190],NET=[700,40];let sel="PC1",lease=100;
-  function draw(){let s="";const ln=(a,b,c="#55A8FF")=>s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="5"/>`;
-   Object.values(PCS).forEach(p=>ln(p.pos,SW));ln(SW,RT.pos,"#B48CFF");ln(RT.pos,NET,"#B48CFF");
-   s+=`<g transform="translate(${SW[0]} ${SW[1]})"><rect x="-44" y="-18" width="88" height="36" rx="6" fill="#1f3b33" stroke="#3BE39C"/><text y="5" text-anchor="middle" fill="#EEF2FA" font-size="13" class="mono">switch</text></g>`;
-   s+=`<g transform="translate(${RT.pos[0]} ${RT.pos[1]})"><circle r="30" fill="#2c2152" stroke="#B48CFF" stroke-width="2"/><text y="5" text-anchor="middle" fill="#EEF2FA" font-size="12" class="mono">router</text><text y="48" text-anchor="middle" fill="#B48CFF" font-size="12" class="mono">192.168.1.1</text><text y="62" text-anchor="middle" fill="#7E8BA8" font-size="11">servidor DHCP</text></g>`;
-   s+=`<g transform="translate(${NET[0]} ${NET[1]})"><ellipse rx="44" ry="26" fill="#14304a" stroke="#55A8FF"/><text y="5" text-anchor="middle" fill="#EEF2FA" font-size="12">Internet</text><text y="42" text-anchor="middle" fill="#7E8BA8" font-size="11" class="mono">8.8.8.8</text></g>`;
-   Object.entries(PCS).forEach(([k,p])=>s+=`<g class="node" data-id="${k}" style="cursor:pointer">${U.pcIcon(p.pos[0],p.pos[1],k,sel===k?"#3BE39C":"#55A8FF")}<text x="${p.pos[0]}" y="${p.pos[1]+54}" text-anchor="middle" font-size="12" fill="#B7C2DA" class="mono">${p.ip||"—"}/${p.c}</text></g>`);
+  function draw(){let s="";const ln=(a,b,c="#4C6A8C")=>s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="5"/>`;
+   Object.values(PCS).forEach(p=>ln(p.pos,SW));ln(SW,RT.pos,"#7D5A8C");ln(RT.pos,NET,"#7D5A8C");
+   s+=`<g transform="translate(${SW[0]} ${SW[1]})"><rect x="-44" y="-18" width="88" height="36" rx="6" fill="#E9EDE8" stroke="#4F8A57"/><text y="5" text-anchor="middle" fill="#1F2421" font-size="13" class="mono">switch</text></g>`;
+   s+=`<g transform="translate(${RT.pos[0]} ${RT.pos[1]})"><circle r="30" fill="#ECE6F0" stroke="#7D5A8C" stroke-width="2"/><text y="5" text-anchor="middle" fill="#1F2421" font-size="12" class="mono">router</text><text y="48" text-anchor="middle" fill="#7D5A8C" font-size="12" class="mono">192.168.1.1</text><text y="62" text-anchor="middle" fill="#696C69" font-size="11">servidor DHCP</text></g>`;
+   s+=`<g transform="translate(${NET[0]} ${NET[1]})"><ellipse rx="44" ry="26" fill="#E3EAF1" stroke="#4C6A8C"/><text y="5" text-anchor="middle" fill="#1F2421" font-size="12">Internet</text><text y="42" text-anchor="middle" fill="#696C69" font-size="11" class="mono">8.8.8.8</text></g>`;
+   Object.entries(PCS).forEach(([k,p])=>s+=`<g class="node" data-id="${k}" style="cursor:pointer">${U.pcIcon(p.pos[0],p.pos[1],k,sel===k?"#4F8A57":"#4C6A8C")}<text x="${p.pos[0]}" y="${p.pos[1]+54}" text-anchor="middle" font-size="12" fill="#3F4340" class="mono">${p.ip||"—"}/${p.c}</text></g>`);
    el.querySelector("#sv").innerHTML=s}
   function cfg(){const p=PCS[sel];el.querySelector("#cfg").innerHTML=`<div class="lbl">Configuración de ${sel}</div>
    <label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="dh" ${p.dhcp?"checked":""}> Obtener IP automáticamente (DHCP)</label>
@@ -63,7 +63,7 @@ App.reg({id:"ip",tema:4,order:1,icon:"🖥️",title:"Direcciones IP, máscara y
      if(d!=="RT")api.done(0);if((o==="PC2"||d==="PC2")&&d!=="RT")api.done(1);if((o==="PC3"||d==="PC3")&&!dup("PC3")&&!dup("PC1"))api.done(2)}}
    out+=`\nEstadísticas: enviados = 4, recibidos = ${okk?4:out.match(/bytes=32/g)?.length||0}`;
    term.textContent="";const path=d==="LO"?[]:d==="NET"?[P(o),SW,RT.pos,NET]:d==="RT"?[P(o),SW,RT.pos]:[P(o),SW,P(d)];
-   if(path.length){const back=okk?path.slice().reverse():null;await U.travel(el.querySelector("#sv"),okk?path:path.slice(0,2),"#FFB547",420,7,"ping");if(back)await U.travel(el.querySelector("#sv"),back,"#3BE39C",420,7,"resp")}
+   if(path.length){const back=okk?path.slice().reverse():null;await U.travel(el.querySelector("#sv"),okk?path:path.slice(0,2),"#C08A2B",420,7,"ping");if(back)await U.travel(el.querySelector("#sv"),back,"#4F8A57",420,7,"resp")}
    term.textContent=out;ex(why)}
   el.querySelector("#sv").onclick=e=>{const n=e.target.closest(".node");if(!n)return;sel=n.dataset.id;el.querySelector("#po").value=sel;draw();cfg()};
   el.querySelector("#png").onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await ping(el.querySelector("#po").value,el.querySelector("#pd").value)}finally{b.disabled=false}};
@@ -75,10 +75,10 @@ App.reg({id:"ip",tema:4,order:1,icon:"🖥️",title:"Direcciones IP, máscara y
    <div id="bin" class="readout" style="overflow-x:auto"></div>
    <div class="explain"><b>Reto:</b> ¿cuántos equipos caben en una red <b>/26</b>? <input type="number" id="r26" style="width:90px"> <button class="btn" id="b26">Comprobar</button> <span id="o26"></span></div>`;
   function calc(){const ipn=ip2n(pc.querySelector("#cip").value),c=+pc.querySelector("#cc").value;pc.querySelector("#cv").textContent=c;if(ipn==null){pc.querySelector("#bin").innerHTML='<span class="bad">IP no válida</span>';return}
-   const m=maskN(c),nw=(ipn&m)>>>0,bc=(nw|~m)>>>0;const bits=n=>{let s="";for(let i=31;i>=0;i--){const b=(n>>>i)&1,isNet=31-i<c;s+=`<span style="color:${isNet?"#55A8FF":"#3BE39C"};${isNet?"":"font-weight:700"}">${b}</span>`+(i%8===0&&i?'<span style="color:#7E8BA8"> . </span>':"")}return s};
-   const row=(l,n)=>`<tr><td style="color:#B7C2DA;padding-right:14px">${l}</td><td class="mono">${bits(n)}</td><td class="mono" style="padding-left:14px">${n2ip(n)}</td></tr>`;
+   const m=maskN(c),nw=(ipn&m)>>>0,bc=(nw|~m)>>>0;const bits=n=>{let s="";for(let i=31;i>=0;i--){const b=(n>>>i)&1,isNet=31-i<c;s+=`<span style="color:${isNet?"#4C6A8C":"#4F8A57"};${isNet?"":"font-weight:700"}">${b}</span>`+(i%8===0&&i?'<span style="color:#696C69"> . </span>':"")}return s};
+   const row=(l,n)=>`<tr><td style="color:#3F4340;padding-right:14px">${l}</td><td class="mono">${bits(n)}</td><td class="mono" style="padding-left:14px">${n2ip(n)}</td></tr>`;
    pc.querySelector("#bin").innerHTML=`<table>${row("IP",ipn)}${row("Máscara /"+c,m)}${row("Red (IP AND máscara)",nw)}${row("Difusión",bc)}</table>
-    <p style="margin:8px 0 0;font-family:var(--fb)"><span style="color:#55A8FF">■ parte de red (${c} bits)</span> · <span style="color:#3BE39C">■ parte de equipo (${32-c} bits)</span><br>Equipos posibles = 2<sup>${32-c}</sup> − 2 = <b>${Math.pow(2,32-c)-2}</b> (se restan la dirección de red y la de difusión). Primer equipo: ${n2ip(nw+1)} · último: ${n2ip(bc-1)}</p>`}
+    <p style="margin:8px 0 0;font-family:var(--fb)"><span style="color:#4C6A8C">■ parte de red (${c} bits)</span> · <span style="color:#4F8A57">■ parte de equipo (${32-c} bits)</span><br>Equipos posibles = 2<sup>${32-c}</sup> − 2 = <b>${Math.pow(2,32-c)-2}</b> (se restan la dirección de red y la de difusión). Primer equipo: ${n2ip(nw+1)} · último: ${n2ip(bc-1)}</p>`}
   ["#cip","#cc"].forEach(s=>pc.querySelector(s).addEventListener("input",calc));calc();
   pc.querySelector("#b26").onclick=()=>{if(+pc.querySelector("#r26").value===62){pc.querySelector("#o26").innerHTML='<b class="ok">✓ 2^6 − 2 = 62</b>';api.done(5)}else pc.querySelector("#o26").innerHTML='<b class="bad">✗ Pon el prefijo en /26 y mira el resultado.</b>'};
  }});

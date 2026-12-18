@@ -36,17 +36,17 @@ function viewHome(){
  <section class="tip"><b>Consejo:</b> las palabras con subrayado de puntos (como <span class="sgx">RSSI</span> o <span class="sgx">PBX</span>) son siglas: pasa el ratón o tócalas para ver qué significan. El botón <b>Siglas</b> de arriba abre el glosario completo con fórmulas, y el botón <b>RA</b> muestra qué se evalúa en cada tema.</section>`;
 }
 function heroSVG(){return `<svg viewBox="0 0 520 380" class="anim-hero">
- <defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#55A8FF"/><stop offset="1" stop-color="#3BE39C"/></linearGradient></defs>
- <rect x="200" y="40" width="120" height="170" rx="10" fill="#141d36" stroke="#3a4a72"/>
- ${[0,1,2,3,4,5].map(i=>`<rect x="212" y="${54+i*25}" width="96" height="16" rx="3" fill="${["#2a3658","#1f6f52","#2a3658","#3b2e6b","#2a3658","#5a4316"][i]}"/>${i==1?[0,1,2,3,4,5,6,7].map(j=>`<circle cx="${222+j*11}" cy="${62+i*25}" r="2.4" fill="#3BE39C" class="blink" style="animation-delay:${j*.17}s"/>`).join(""):""}`).join("")}
+ <defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#4C6A8C"/><stop offset="1" stop-color="#4F8A57"/></linearGradient></defs>
+ <rect x="200" y="40" width="120" height="170" rx="10" fill="#F1EFEA" stroke="#CFCBC1"/>
+ ${[0,1,2,3,4,5].map(i=>`<rect x="212" y="${54+i*25}" width="96" height="16" rx="3" fill="${["#D6D2CA","#C7D1A3","#D6D2CA","#E3DAEA","#D6D2CA","#EFE6CC"][i]}"/>${i==1?[0,1,2,3,4,5,6,7].map(j=>`<circle cx="${222+j*11}" cy="${62+i*25}" r="2.4" fill="#4F8A57" class="blink" style="animation-delay:${j*.17}s"/>`).join(""):""}`).join("")}
  <g stroke="url(#hg)" stroke-width="3" fill="none" stroke-linecap="round">
   <path d="M212 110 C120 110 120 290 70 300" class="flow"/><path d="M308 110 C420 110 400 290 450 300" class="flow"/><path d="M260 210 L260 300" class="flow"/></g>
- <g><rect x="30" y="290" width="80" height="54" rx="6" fill="#1a2444" stroke="#55A8FF"/><rect x="40" y="298" width="60" height="34" rx="3" fill="#0d1428"/><text x="70" y="320" fill="#55A8FF" font-size="13" text-anchor="middle" font-family="JetBrains Mono">PC</text></g>
- <g><rect x="225" y="300" width="70" height="44" rx="8" fill="#1a2444" stroke="#FFB547"/><text x="260" y="327" fill="#FFB547" font-size="20" text-anchor="middle">☎</text></g>
- <g transform="translate(450 310)"><circle r="12" fill="#1a2444" stroke="#5EEAD4"/><path d="M-22 -16a30 30 0 0 1 44 0M-32 -26a44 44 0 0 1 64 0" stroke="#5EEAD4" stroke-width="2.5" fill="none" class="wave"/></g>
- <circle r="5" fill="#EEF2FA" class="pkt"><animateMotion dur="2.6s" repeatCount="indefinite" path="M212 110 C120 110 120 290 70 300"/></circle>
- <circle r="5" fill="#FFB547"><animateMotion dur="2s" repeatCount="indefinite" path="M260 210 L260 300"/></circle>
- <circle r="5" fill="#5EEAD4"><animateMotion dur="3s" repeatCount="indefinite" path="M308 110 C420 110 400 290 450 300"/></circle>
+ <g><rect x="30" y="290" width="80" height="54" rx="6" fill="#EFEDE6" stroke="#4C6A8C"/><rect x="40" y="298" width="60" height="34" rx="3" fill="#F6F4EF"/><text x="70" y="320" fill="#4C6A8C" font-size="13" text-anchor="middle" font-family="Courier New">PC</text></g>
+ <g><rect x="225" y="300" width="70" height="44" rx="8" fill="#EFEDE6" stroke="#C08A2B"/><text x="260" y="327" fill="#C08A2B" font-size="20" text-anchor="middle">☎</text></g>
+ <g transform="translate(450 310)"><circle r="12" fill="#EFEDE6" stroke="#2E8B8B"/><path d="M-22 -16a30 30 0 0 1 44 0M-32 -26a44 44 0 0 1 64 0" stroke="#2E8B8B" stroke-width="2.5" fill="none" class="wave"/></g>
+ <circle r="5" fill="#1F2421" class="pkt"><animateMotion dur="2.6s" repeatCount="indefinite" path="M212 110 C120 110 120 290 70 300"/></circle>
+ <circle r="5" fill="#C08A2B"><animateMotion dur="2s" repeatCount="indefinite" path="M260 210 L260 300"/></circle>
+ <circle r="5" fill="#2E8B8B"><animateMotion dur="3s" repeatCount="indefinite" path="M308 110 C420 110 400 290 450 300"/></circle>
 </svg>`}
 
 function viewTema(n){

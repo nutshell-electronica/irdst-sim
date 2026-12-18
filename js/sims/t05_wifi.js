@@ -12,7 +12,7 @@ const MPX=0.05;// 1 px = 5 cm → plano de 40 × 22 m
 function rssi(ap,x,y){const d=Math.max(1,Math.hypot(x-ap.x,y-ap.y)*MPX),f=ap.band==="5"?5200:2412;let L=(f>3000?46.4:40.1)+38*log10(d);
  let w=0;for(const W of WALLS)if(inter([ap.x,ap.y],[x,y],[W[0],W[1]],[W[2],W[3]]))w+=W[4]*(ap.band==="5"?1.6:1);return ap.p+3-L-w}
 const chOverlap=(a,b)=>a.band===b.band&&(a.band==="5"?a.ch===b.ch:Math.abs(a.ch-b.ch)<5);
-function col(v){if(v>=-60)return [59,227,156];if(v>=-67)return [140,220,90];if(v>=-75)return [255,200,70];if(v>=-85)return [255,130,60];return [255,70,90]}
+function col(v){if(v>=-60)return [120,170,120];if(v>=-67)return [182,200,140];if(v>=-75)return [226,196,120];if(v>=-85)return [222,150,110];return [200,110,95]}
 
 App.reg({id:"wifi",tema:5,order:1,icon:"📶",title:"Coloca los puntos de acceso",
  ce:["RA4.a","RA4.d","RA4.f","RA4.g"],
@@ -33,15 +33,15 @@ App.reg({id:"wifi",tema:5,order:1,icon:"📶",title:"Coloca los puntos de acceso
   let APS=[{x:200,y:170,band:"2.4",ch:1,p:17,name:"AP1"}],sel=0,view="c",drag=null,mpt=null,askedBand=false,img=null;
   function heat(){const S=10,w=800,h=450,id=g.createImageData(w,h);
    for(let y=0;y<h;y+=S)for(let x=0;x<w;x+=S){let best=-120,bi=-1,vals=[];APS.forEach((a,i)=>{const v=rssi(a,x+S/2,y+S/2);vals.push(v);if(v>best){best=v;bi=i}});
-    let c=col(best),al=150;if(view==="i"){let clash=false;for(let i=0;i<APS.length;i++)for(let j=i+1;j<APS.length;j++)if(chOverlap(APS[i],APS[j])&&vals[i]>-82&&vals[j]>-82)clash=true;c=clash?[255,60,80]:[60,90,140];al=clash?170:90}
+    let c=col(best),al=150;if(view==="i"){let clash=false;for(let i=0;i<APS.length;i++)for(let j=i+1;j<APS.length;j++)if(chOverlap(APS[i],APS[j])&&vals[i]>-82&&vals[j]>-82)clash=true;c=clash?[184,67,47]:[106,123,108];al=clash?160:50}
     for(let yy=y;yy<y+S&&yy<h;yy++)for(let xx=x;xx<x+S&&xx<w;xx++){const k=(yy*w+xx)*4;id.data[k]=c[0];id.data[k+1]=c[1];id.data[k+2]=c[2];id.data[k+3]=al}}
    img=id}
-  function draw(){g.clearRect(0,0,800,450);g.fillStyle="#0b1224";g.fillRect(0,0,800,450);if(img)g.putImageData(img,0,0);
-   WALLS.forEach(W=>{g.strokeStyle={"hormigón":"#EEF2FA","ladrillo":"#d79a6a","tabique":"#9AA7C4","cristal":"#5EEAD4"}[W[5]];g.lineWidth=W[4]>=12?7:W[4]>=6?5:3;g.beginPath();g.moveTo(W[0],W[1]);g.lineTo(W[2],W[3]);g.stroke()});
-   g.font="600 13px 'IBM Plex Sans',sans-serif";SPOTS.forEach(s=>{const v=Math.max(...APS.map(a=>rssi(a,s.x,s.y)));g.fillStyle="rgba(9,14,26,.85)";g.fillRect(s.x-46,s.y+14,92,34);g.fillStyle="#EEF2FA";g.textAlign="center";g.fillText(s.n,s.x,s.y+28);g.fillStyle=v>=-67?"#3BE39C":"#FF5D6C";g.fillText(Math.round(v)+" dBm",s.x,s.y+44);g.font="20px sans-serif";g.fillText("💻",s.x,s.y+6);g.font="600 13px 'IBM Plex Sans',sans-serif"});
-   APS.forEach((a,i)=>{g.beginPath();g.arc(a.x,a.y,16,0,7);g.fillStyle=i===sel?"#3BE39C":"#EEF2FA";g.fill();g.lineWidth=3;g.strokeStyle="#04120B";g.stroke();g.fillStyle="#04120B";g.font="700 11px 'JetBrains Mono',monospace";g.textAlign="center";g.fillText(a.name,a.x,a.y+4);g.fillStyle="#EEF2FA";g.font="600 12px 'JetBrains Mono',monospace";g.fillText(a.band+"G·ch"+a.ch,a.x,a.y-22)});
-   if(mpt){g.beginPath();g.arc(mpt[0],mpt[1],7,0,7);g.strokeStyle="#FFB547";g.lineWidth=3;g.stroke()}
-   g.fillStyle="#9AA7C4";g.font="12px 'IBM Plex Sans',sans-serif";g.textAlign="left";g.fillText("Plano 40 × 22 m · paredes: blanco hormigón, marrón ladrillo, gris tabique, turquesa cristal",28,446)}
+  function draw(){g.clearRect(0,0,800,450);g.fillStyle="#FBFAF7";g.fillRect(0,0,800,450);if(img)g.putImageData(img,0,0);
+   WALLS.forEach(W=>{g.strokeStyle={"hormigón":"#1F2421","ladrillo":"#d79a6a","tabique":"#696C69","cristal":"#2E8B8B"}[W[5]];g.lineWidth=W[4]>=12?7:W[4]>=6?5:3;g.beginPath();g.moveTo(W[0],W[1]);g.lineTo(W[2],W[3]);g.stroke()});
+   g.font="600 13px Arial,sans-serif";SPOTS.forEach(s=>{const v=Math.max(...APS.map(a=>rssi(a,s.x,s.y)));g.fillStyle="rgba(249,248,246,.92)";g.fillRect(s.x-46,s.y+14,92,34);g.fillStyle="#1F2421";g.textAlign="center";g.fillText(s.n,s.x,s.y+28);g.fillStyle=v>=-67?"#4F8A57":"#B8432F";g.fillText(Math.round(v)+" dBm",s.x,s.y+44);g.font="20px sans-serif";g.fillText("💻",s.x,s.y+6);g.font="600 13px Arial,sans-serif"});
+   APS.forEach((a,i)=>{g.beginPath();g.arc(a.x,a.y,16,0,7);g.fillStyle=i===sel?"#4F8A57":"#1F2421";g.fill();g.lineWidth=3;g.strokeStyle="#FFFFFF";g.stroke();g.fillStyle="#FFFFFF";g.font="700 11px 'Courier New',monospace";g.textAlign="center";g.fillText(a.name,a.x,a.y+4);g.fillStyle="#1F2421";g.font="600 12px 'Courier New',monospace";g.fillText(a.band+"G·ch"+a.ch,a.x,a.y-22)});
+   if(mpt){g.beginPath();g.arc(mpt[0],mpt[1],7,0,7);g.strokeStyle="#C08A2B";g.lineWidth=3;g.stroke()}
+   g.fillStyle="#696C69";g.font="12px Arial,sans-serif";g.textAlign="left";g.fillText("Plano 40 × 22 m · paredes: negro hormigón, marrón ladrillo, gris tabique, turquesa cristal",28,446)}
   function check(){const allOk=SPOTS.every(s=>Math.max(...APS.map(a=>rssi(a,s.x,s.y)))>=-67);if(allOk)api.done(0);
    let clash=false;for(let i=0;i<APS.length;i++)for(let j=i+1;j<APS.length;j++)if(chOverlap(APS[i],APS[j]))clash=true;
    if(APS.length>=2&&clash){window._wclash=true}
@@ -75,9 +75,9 @@ App.reg({id:"wifi",tema:5,order:1,icon:"📶",title:"Coloca los puntos de acceso
    <div><div class="lbl">Redes detectadas</div><div id="nets"></div><div class="lbl" style="margin-top:10px">Canales 2,4 GHz (ocupación)</div><svg id="chs" viewBox="0 0 440 150" style="width:100%"></svg></div></div>`;
   let nets={},demoId=null,port=null,reader=null;
   function showNets(){const arr=Object.values(nets).sort((a,b)=>b.r-a.r).slice(0,10);
-   pe.querySelector("#nets").innerHTML=arr.length?`<table class="t"><tr><th>Red (SSID)</th><th>Canal</th><th>RSSI</th><th></th></tr>${arr.map(n=>`<tr><td>${n.s.replace(/</g,"&lt;")||"(oculta)"}</td><td>${n.c}</td><td class="mono ${n.r>=-67?"ok":n.r>=-75?"warnc":"bad"}">${n.r} dBm</td><td><span style="display:inline-block;height:10px;width:${U.clamp((n.r+100)*2.2,4,130)}px;background:linear-gradient(90deg,#FF5D6C,#FFB547,#3BE39C);border-radius:5px"></span></td></tr>`).join("")}</table>`:'<p class="note">Aún no hay datos.</p>';
-   let s="";for(let c=1;c<=13;c++){const x=20+(c-1)*32;s+=`<text x="${x}" y="145" font-size="11" text-anchor="middle" fill="#7E8BA8" class="mono">${c}</text>`}
-   arr.filter(n=>n.c<=14).forEach((n,i)=>{const x=20+(n.c-1)*32,h=U.clamp((n.r+100)*1.8,5,120);s+=`<path d="M${x-64} 130 Q${x} ${130-h*2} ${x+64} 130" fill="${["#55A8FF","#3BE39C","#FFB547","#B48CFF","#FF5D6C","#5EEAD4"][i%6]}" opacity=".35"/>`});
+   pe.querySelector("#nets").innerHTML=arr.length?`<table class="t"><tr><th>Red (SSID)</th><th>Canal</th><th>RSSI</th><th></th></tr>${arr.map(n=>`<tr><td>${n.s.replace(/</g,"&lt;")||"(oculta)"}</td><td>${n.c}</td><td class="mono ${n.r>=-67?"ok":n.r>=-75?"warnc":"bad"}">${n.r} dBm</td><td><span style="display:inline-block;height:10px;width:${U.clamp((n.r+100)*2.2,4,130)}px;background:linear-gradient(90deg,#B8432F,#C08A2B,#4F8A57);border-radius:5px"></span></td></tr>`).join("")}</table>`:'<p class="note">Aún no hay datos.</p>';
+   let s="";for(let c=1;c<=13;c++){const x=20+(c-1)*32;s+=`<text x="${x}" y="145" font-size="11" text-anchor="middle" fill="#696C69" class="mono">${c}</text>`}
+   arr.filter(n=>n.c<=14).forEach((n,i)=>{const x=20+(n.c-1)*32,h=U.clamp((n.r+100)*1.8,5,120);s+=`<path d="M${x-64} 130 Q${x} ${130-h*2} ${x+64} 130" fill="${["#4C6A8C","#4F8A57","#C08A2B","#7D5A8C","#B8432F","#2E8B8B"][i%6]}" opacity=".35"/>`});
    pe.querySelector("#chs").innerHTML=s;
    if(arr.length&&!demoId)api.done(4)}
   function line(l){l=l.trim();if(!l)return;let m;try{if(l[0]==="{"){const o=JSON.parse(l);nets[o.ssid+o.ch]={s:o.ssid,c:+o.ch,r:+o.rssi};return}}catch(e){}
@@ -113,17 +113,17 @@ App.reg({id:"enlace",tema:5,order:2,icon:"📡",title:"Presupuesto de un enlace 
    const bw=S.grx>=15?20:S.grx>=9?40:90,misL=Math.min(25,12*Math.pow(S.mis/bw,2));
    const pire=S.ptx+S.gtx-S.ltx,fspl=32.44+20*Math.log10(S.d)+20*Math.log10(S.f),prx=pire-fspl+S.grx-misL-S.lrx,mar=prx-S.sens;
    const st=[["Emisor",S.ptx],["+ antena",S.ptx+S.gtx],["− cable",pire],["− espacio libre",pire-fspl],["+ antena",pire-fspl+S.grx-misL],["− cable = Prx",prx]];
-   const yv=v=>20+(40-v)*(240/150);let s=`<line x1="40" y1="${yv(S.sens)}" x2="840" y2="${yv(S.sens)}" stroke="#FF5D6C" stroke-dasharray="6 6"/><text x="46" y="${yv(S.sens)+16}" text-anchor="start" fill="#FF5D6C" font-size="12" class="mono">sensibilidad ${S.sens} dBm</text>`;
-   [20,0,-20,-40,-60,-80,-100].forEach(v=>s+=`<text x="34" y="${yv(v)+4}" text-anchor="end" fill="#7E8BA8" font-size="11" class="mono">${v}</text><line x1="40" x2="840" y1="${yv(v)}" y2="${yv(v)}" stroke="rgba(255,255,255,.05)"/>`);
-   let px=60,py=yv(st[0][1]);st.forEach((p,i)=>{const x=60+i*128,y=yv(p[1]);if(i)s+=`<line x1="${px+90}" y1="${py}" x2="${x}" y2="${y}" stroke="#9AA7C4" stroke-width="2" stroke-dasharray="4 4"/>`;s+=`<rect x="${x}" y="${y-3}" width="90" height="6" rx="3" fill="${i===5?(mar>=10?"#3BE39C":mar>=0?"#FFB547":"#FF5D6C"):"#55A8FF"}"/><text x="${x+45}" y="${y-10}" text-anchor="middle" fill="#EEF2FA" font-size="12" class="mono">${U.fmt(p[1],1)}</text><text x="${x+45}" y="294" text-anchor="middle" fill="#B7C2DA" font-size="12">${p[0]}</text>`;px=x;py=y});
-   if(mar>0)s+=`<line x1="${60+5*128+100}" y1="${yv(prx)}" x2="${60+5*128+100}" y2="${yv(S.sens)}" stroke="${mar>=10?"#3BE39C":"#FFB547"}" stroke-width="3"/><text x="${60+5*128+104}" y="${(yv(prx)+yv(S.sens))/2}" fill="${mar>=10?"#3BE39C":"#FFB547"}" font-size="12" class="mono" transform="rotate(90 ${60+5*128+104} ${(yv(prx)+yv(S.sens))/2})">margen</text>`;
+   const yv=v=>20+(40-v)*(240/150);let s=`<line x1="40" y1="${yv(S.sens)}" x2="840" y2="${yv(S.sens)}" stroke="#B8432F" stroke-dasharray="6 6"/><text x="46" y="${yv(S.sens)+16}" text-anchor="start" fill="#B8432F" font-size="12" class="mono">sensibilidad ${S.sens} dBm</text>`;
+   [20,0,-20,-40,-60,-80,-100].forEach(v=>s+=`<text x="34" y="${yv(v)+4}" text-anchor="end" fill="#696C69" font-size="11" class="mono">${v}</text><line x1="40" x2="840" y1="${yv(v)}" y2="${yv(v)}" stroke="rgba(31,36,33,.05)"/>`);
+   let px=60,py=yv(st[0][1]);st.forEach((p,i)=>{const x=60+i*128,y=yv(p[1]);if(i)s+=`<line x1="${px+90}" y1="${py}" x2="${x}" y2="${y}" stroke="#696C69" stroke-width="2" stroke-dasharray="4 4"/>`;s+=`<rect x="${x}" y="${y-3}" width="90" height="6" rx="3" fill="${i===5?(mar>=10?"#4F8A57":mar>=0?"#C08A2B":"#B8432F"):"#4C6A8C"}"/><text x="${x+45}" y="${y-10}" text-anchor="middle" fill="#1F2421" font-size="12" class="mono">${U.fmt(p[1],1)}</text><text x="${x+45}" y="294" text-anchor="middle" fill="#3F4340" font-size="12">${p[0]}</text>`;px=x;py=y});
+   if(mar>0)s+=`<line x1="${60+5*128+100}" y1="${yv(prx)}" x2="${60+5*128+100}" y2="${yv(S.sens)}" stroke="${mar>=10?"#4F8A57":"#C08A2B"}" stroke-width="3"/><text x="${60+5*128+104}" y="${(yv(prx)+yv(S.sens))/2}" fill="${mar>=10?"#4F8A57":"#C08A2B"}" font-size="12" class="mono" transform="rotate(90 ${60+5*128+104} ${(yv(prx)+yv(S.sens))/2})">margen</text>`;
    q("#ch").innerHTML=s;
    // antenas
-   const ok=mar>=0;q("#an").innerHTML=`<line x1="80" y1="130" x2="80" y2="60" stroke="#9AA7C4" stroke-width="5"/><g transform="translate(80 55)"><path d="M0 -22 L30 0 L0 22Z" fill="#55A8FF"/></g>
-    <line x1="780" y1="130" x2="780" y2="60" stroke="#9AA7C4" stroke-width="5"/><g transform="translate(780 55) rotate(${180+S.mis})"><path d="M0 -22 L30 0 L0 22Z" fill="${ok?"#3BE39C":"#FF5D6C"}"/></g>
-    <path d="M110 55 Q430 ${55-S.d*2} 750 55" stroke="${ok?"#3BE39C":"#FF5D6C"}" stroke-width="3" fill="none" stroke-dasharray="10 8" class="${ok?"flow":""}"/>
-    <text x="430" y="${100}" text-anchor="middle" fill="#B7C2DA" font-size="14">${U.fmt(S.d,1)} km · ${S.f===2400?"2,4":"5,2"} GHz ${S.mis?`· desalineada ${S.mis}° (−${U.fmt(misL,1)} dB)`:""}</text>
-    <text x="430" y="130" text-anchor="middle" font-size="18" font-weight="700" fill="${mar>=10?"#3BE39C":mar>=0?"#FFB547":"#FF5D6C"}">${mar>=10?"✓ Enlace viable":mar>=0?"⚠ Funciona pero con poco margen":"✗ El enlace no funciona"}</text>`;
+   const ok=mar>=0;q("#an").innerHTML=`<line x1="80" y1="130" x2="80" y2="60" stroke="#696C69" stroke-width="5"/><g transform="translate(80 55)"><path d="M0 -22 L30 0 L0 22Z" fill="#4C6A8C"/></g>
+    <line x1="780" y1="130" x2="780" y2="60" stroke="#696C69" stroke-width="5"/><g transform="translate(780 55) rotate(${180+S.mis})"><path d="M0 -22 L30 0 L0 22Z" fill="${ok?"#4F8A57":"#B8432F"}"/></g>
+    <path d="M110 55 Q430 ${55-S.d*2} 750 55" stroke="${ok?"#4F8A57":"#B8432F"}" stroke-width="3" fill="none" stroke-dasharray="10 8" class="${ok?"flow":""}"/>
+    <text x="430" y="${100}" text-anchor="middle" fill="#3F4340" font-size="14">${U.fmt(S.d,1)} km · ${S.f===2400?"2,4":"5,2"} GHz ${S.mis?`· desalineada ${S.mis}° (−${U.fmt(misL,1)} dB)`:""}</text>
+    <text x="430" y="130" text-anchor="middle" font-size="18" font-weight="700" fill="${mar>=10?"#4F8A57":mar>=0?"#C08A2B":"#B8432F"}">${mar>=10?"✓ Enlace viable":mar>=0?"⚠ Funciona pero con poco margen":"✗ El enlace no funciona"}</text>`;
    q("#calc").innerHTML=`PIRE = ${S.ptx} + ${S.gtx} − ${U.fmt(S.ltx)} = <b>${U.fmt(pire,1)} dBm</b><br>FSPL = 32,44 + 20·log(${U.fmt(S.d,1)}) + 20·log(${S.f}) = <b>${U.fmt(fspl,1)} dB</b><br>Prx = ${U.fmt(pire,1)} − ${U.fmt(fspl,1)} + ${S.grx}${misL?` − ${U.fmt(misL,1)} (orientación)`:""} − ${U.fmt(S.lrx)} = <b>${U.fmt(prx,1)} dBm</b><br>Margen = ${U.fmt(prx,1)} − (${S.sens}) = <b class="${mar>=10?"ok":mar>=0?"warnc":"bad"}">${U.fmt(mar,1)} dB</b>`;
    if(S.d===1&&S.f===2400&&S.ptx===20&&S.gtx===12&&S.grx===12&&S.ltx===1&&S.lrx===1&&S.mis===0&&Math.abs(mar-32)<1.5)api.done(0);
    if(S.d>=5&&mar>=10&&S.mis===0)api.done(1);
