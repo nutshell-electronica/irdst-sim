@@ -88,7 +88,7 @@ App.reg({id:"wifi",tema:5,order:1,icon:"📶",title:"Coloca los puntos de acceso
     (async()=>{while(true){const {value,done}=await reader.read();if(done)break;buf+=value;let i;while((i=buf.indexOf("\n"))>=0){const l=buf.slice(0,i);buf=buf.slice(i+1);if(l.startsWith("SCAN"))nets={};else line(l)}showNets()}})().catch(()=>{});
    }catch(e){pe.querySelector("#st").textContent="No se pudo conectar: "+e.message}};
   api.onLeave(()=>{try{reader&&reader.cancel();port&&port.close()}catch(e){}});
-  pe.querySelector("#demo").onclick=()=>{if(demoId)return;pe.querySelector("#st").textContent="modo demostración";const base=[["TALLER-TELECO",-52,1],["IES-ALUMNOS",-63,6],["IES-PROFES",-66,6],["MOVISTAR_5A21",-78,11],["vodafone8C3D",-84,3],["DIRECT-HP-Printer",-71,11]];
+  pe.querySelector("#demo").onclick=()=>{if(demoId)return;pe.querySelector("#st").textContent="modo demostración";const base=[["TALLER-TELECO",-52,1],["AULA-ALUMNOS",-63,6],["AULA-PROFES",-66,6],["MOVISTAR_5A21",-78,11],["vodafone8C3D",-84,3],["DIRECT-HP-Printer",-71,11]];
    demoId=api.every(()=>{nets={};base.forEach(b=>nets[b[0]]={s:b[0],r:Math.round(b[1]+(Math.random()*8-4)),c:b[2]});showNets()},1500)};
  }});
 
