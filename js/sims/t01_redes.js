@@ -9,11 +9,6 @@ U.move=function(svg,pts,g,speed=360){
   (function f(t){let k=Math.min(1,(t-t0)/T),dist=k*L,i=0;while(i<seg.length-1&&dist>seg[i]){dist-=seg[i];i++}
    const u=seg[i]?dist/seg[i]:1,x=pts[i][0]+(pts[i+1][0]-pts[i][0])*u,y=pts[i][1]+(pts[i+1][1]-pts[i][1])*u;g.setAttribute("transform",`translate(${x} ${y})`);
    if(k<1&&g.isConnected)requestAnimationFrame(f);else{g.remove();res()}})(t0)})};
-/* punto que viaja (señal, trama…) */
-U.travel=function(svg,pts,color="#1F2421",speed=360,r=8,label){
- const g=S("g");const c=S("circle",{r,fill:color,stroke:"#FFFFFF","stroke-width":2});g.appendChild(c);
- if(label){const t=S("text",{y:-12,"text-anchor":"middle","font-size":12,fill:color,class:"mono"});t.textContent=label;g.appendChild(t)}
- return U.move(svg,pts,g,speed)};
 /* dibujo de un sobre centrado en (0,0); s = escala */
 U.envSvg=(color="#B85D34",s=1)=>`<g transform="scale(${s})"><rect x="-15" y="-10" width="30" height="20" rx="2.5" fill="#FFFFFF" stroke="${color}" stroke-width="2"/><path d="M-14 -9 0 2 14 -9" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g>`;
 /* sobre que viaja, con su texto encima */
@@ -21,6 +16,8 @@ U.travelEnv=function(svg,pts,text,color="#B85D34",speed=360,s=1){
  const g=S("g");g.innerHTML=U.envSvg(color,s);
  if(text){const t=S("text",{y:-14*s-4,"text-anchor":"middle","font-size":12,fill:"#1F2421",stroke:"#FFFFFF","stroke-width":4,"paint-order":"stroke","stroke-linejoin":"round",class:"mono"});t.textContent=text;g.appendChild(t)}
  return U.move(svg,pts,g,speed)};
+/* paquete/trama que viaja: un sobre del color indicado (r ≈ tamaño) con una etiqueta opcional */
+U.travel=(svg,pts,color="#1F2421",speed=360,r=8,label)=>U.travelEnv(svg,pts,label||"",color,speed,r/10);
 U.pcIcon=(x,y,label,col="#4C6A8C")=>`<g class="pc" transform="translate(${x} ${y})"><rect x="-26" y="-20" width="52" height="34" rx="5" fill="#EFEDE6" stroke="${col}" stroke-width="2"/><rect x="-20" y="-15" width="40" height="22" rx="2" fill="#F6F4EF"/><rect x="-10" y="14" width="20" height="5" fill="${col}"/><text y="38" text-anchor="middle" font-size="14" fill="#1F2421" class="mono">${label}</text></g>`;
 
 /* ================= SIM 1 · TOPOLOGÍAS ================= */
@@ -127,21 +124,21 @@ App.reg({id:"equipos",tema:1,order:2,icon:"🔌",title:"Hub, switch y router: ¿
  render(el,api){
   el.innerHTML=`<div class="ctrls"><span class="lbl">Equipo central red A</span><div class="seg" id="dv"><button data-d="hub" class="on">HUB</button><button data-d="switch">SWITCH</button></div>
   <button class="btn" id="bc">📢 Broadcast desde A1</button><button class="btn" id="clr">Vaciar tabla MAC</button></div>
-  <div style="display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px"><svg id="sv" viewBox="0 0 860 440" style="width:100%;height:auto"></svg>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px"><svg id="sv" viewBox="0 0 860 480" style="width:100%;height:auto"></svg>
   <div><div class="lbl">Tabla MAC del switch</div><table class="t" id="mt"></table><p class="note" id="mtn"></p></div></div>
   <div class="explain" id="ex">Pulsa un PC de origen…</div>
   <h3 style="margin-top:18px">¿Qué equipo uso para…?</h3><div id="quiz"></div>`;
   const sv=el.querySelector("#sv"),ex=h=>el.querySelector("#ex").innerHTML=h;
   let dev="hub",mac={},src=null,busy=false;
   const PCS={A1:[90,90],A2:[90,330],A3:[330,400],A4:[330,40],B1:[780,90],B2:[780,330]},
-   MACS={A1:"AA:01",A2:"AA:02",A3:"AA:03",A4:"AA:04",B1:"BB:01",B2:"BB:02",R:"RR:0A"},
+   MACS={A1:"00:1B:44:11:3A:B7",A2:"00:1B:44:11:3A:C2",A3:"3C:52:82:6E:91:04",A4:"F4:8E:38:2D:7A:5F",B1:"00:E0:4C:68:12:9A",B2:"B8:27:EB:45:D3:10",R:"C8:3A:35:0F:21:01"},
    PORT={A1:1,A2:2,A3:3,A4:4,R:5},C=[330,220],R=[560,220],SB=[700,220];
   function draw(){
    let s="";const ln=(a,b,c="#4C6A8C")=>s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`;
    ["A1","A2","A3","A4"].forEach(k=>ln(C,PCS[k]));ln(C,R,"#7D5A8C");ln(R,SB,"#7D5A8C");ln(SB,PCS.B1);ln(SB,PCS.B2);
-   s+=`<rect x="30" y="8" width="480" height="428" rx="16" fill="none" stroke="#4C6A8C" stroke-dasharray="6 6" opacity=".35"/><text x="42" y="428" fill="#4C6A8C" font-size="13" class="mono">RED A · 192.168.1.0/24</text>`;
-   s+=`<rect x="640" y="10" width="215" height="425" rx="16" fill="none" stroke="#4F8A57" stroke-dasharray="6 6" opacity=".35"/><text x="650" y="428" fill="#4F8A57" font-size="13" class="mono">RED B · 192.168.2.0/24</text>`;
-   Object.entries(PCS).forEach(([k,p])=>s+=`<g class="node" data-id="${k}" style="cursor:pointer">${U.pcIcon(p[0],p[1],k+" "+MACS[k],src===k?"#4F8A57":k[0]==="A"?"#4C6A8C":"#4F8A57")}</g>`);
+   s+=`<rect x="24" y="8" width="486" height="466" rx="16" fill="none" stroke="#4C6A8C" stroke-dasharray="6 6" opacity=".35"/><text x="36" y="464" fill="#4C6A8C" font-size="13" class="mono">RED A · 192.168.1.0/24</text>`;
+   s+=`<rect x="640" y="8" width="215" height="466" rx="16" fill="none" stroke="#4F8A57" stroke-dasharray="6 6" opacity=".35"/><text x="650" y="464" fill="#4F8A57" font-size="13" class="mono">RED B · 192.168.2.0/24</text>`;
+   Object.entries(PCS).forEach(([k,p])=>s+=`<g class="node" data-id="${k}" style="cursor:pointer">${U.pcIcon(p[0],p[1],k,src===k?"#4F8A57":k[0]==="A"?"#4C6A8C":"#4F8A57")}<text x="${p[0]}" y="${p[1]+54}" text-anchor="middle" font-size="11.5" fill="#3F4340" stroke="#F9F8F6" stroke-width="4" paint-order="stroke" stroke-linejoin="round" class="mono">${MACS[k]}</text></g>`);
    s+=`<g transform="translate(${C[0]} ${C[1]})"><rect x="-58" y="-24" width="116" height="48" rx="8" fill="${dev==="hub"?"#F6EFD9":"#E9EDE8"}" stroke="${dev==="hub"?"#C08A2B":"#4F8A57"}" stroke-width="2"/><text y="6" text-anchor="middle" font-size="16" font-weight="700" fill="#1F2421">${dev.toUpperCase()}</text>${[1,2,3,4,5].map(i=>`<text x="${-48+i*16-8}" y="20" font-size="9" fill="#696C69" class="mono">${i}</text>`).join("")}</g>`;
    s+=`<g transform="translate(${R[0]} ${R[1]})"><circle r="32" fill="#ECE6F0" stroke="#7D5A8C" stroke-width="2"/><path d="M-16 -6h22l-6-6M16 6h-22l6 6" stroke="#1F2421" stroke-width="3" fill="none"/><text y="52" text-anchor="middle" font-size="13" fill="#7D5A8C" class="mono">ROUTER</text></g>`;
    s+=`<g transform="translate(${SB[0]} ${SB[1]})"><rect x="-34" y="-18" width="68" height="36" rx="6" fill="#E9EDE8" stroke="#4F8A57"/><text y="5" text-anchor="middle" font-size="12" fill="#1F2421" class="mono">switch</text></g>`;
