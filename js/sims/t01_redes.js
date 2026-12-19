@@ -1,32 +1,49 @@
 /* Tema 1 · Redes de datos de área local (RA1) */
 (function(){
 const S=U.svg;
-/* utilidad compartida: mover un punto por una polilínea; devuelve una promesa */
-U.travel=function(svg,pts,color="#1F2421",speed=360,r=8,label){
+/* utilidad compartida: mover un grupo SVG por una polilínea; devuelve una promesa */
+U.move=function(svg,pts,g,speed=360){
  return new Promise(res=>{if(pts.length<2)return res();
-  const g=S("g");const c=S("circle",{r,fill:color,stroke:"#FFFFFF","stroke-width":2});g.appendChild(c);
-  if(label){const t=S("text",{y:-12,"text-anchor":"middle","font-size":12,fill:color,class:"mono"});t.textContent=label;g.appendChild(t)}
   svg.appendChild(g);const seg=[];let L=0;for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);L+=d}
   const T=L/speed*1000,t0=performance.now();
   (function f(t){let k=Math.min(1,(t-t0)/T),dist=k*L,i=0;while(i<seg.length-1&&dist>seg[i]){dist-=seg[i];i++}
    const u=seg[i]?dist/seg[i]:1,x=pts[i][0]+(pts[i+1][0]-pts[i][0])*u,y=pts[i][1]+(pts[i+1][1]-pts[i][1])*u;g.setAttribute("transform",`translate(${x} ${y})`);
    if(k<1&&g.isConnected)requestAnimationFrame(f);else{g.remove();res()}})(t0)})};
+/* punto que viaja (señal, trama…) */
+U.travel=function(svg,pts,color="#1F2421",speed=360,r=8,label){
+ const g=S("g");const c=S("circle",{r,fill:color,stroke:"#FFFFFF","stroke-width":2});g.appendChild(c);
+ if(label){const t=S("text",{y:-12,"text-anchor":"middle","font-size":12,fill:color,class:"mono"});t.textContent=label;g.appendChild(t)}
+ return U.move(svg,pts,g,speed)};
+/* dibujo de un sobre centrado en (0,0); s = escala */
+U.envSvg=(color="#B85D34",s=1)=>`<g transform="scale(${s})"><rect x="-15" y="-10" width="30" height="20" rx="2.5" fill="#FFFFFF" stroke="${color}" stroke-width="2"/><path d="M-14 -9 0 2 14 -9" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g>`;
+/* sobre que viaja, con su texto encima */
+U.travelEnv=function(svg,pts,text,color="#B85D34",speed=360,s=1){
+ const g=S("g");g.innerHTML=U.envSvg(color,s);
+ if(text){const t=S("text",{y:-14*s-4,"text-anchor":"middle","font-size":12,fill:"#1F2421",stroke:"#FFFFFF","stroke-width":4,"paint-order":"stroke","stroke-linejoin":"round",class:"mono"});t.textContent=text;g.appendChild(t)}
+ return U.move(svg,pts,g,speed)};
 U.pcIcon=(x,y,label,col="#4C6A8C")=>`<g class="pc" transform="translate(${x} ${y})"><rect x="-26" y="-20" width="52" height="34" rx="5" fill="#EFEDE6" stroke="${col}" stroke-width="2"/><rect x="-20" y="-15" width="40" height="22" rx="2" fill="#F6F4EF"/><rect x="-10" y="14" width="20" height="5" fill="${col}"/><text y="38" text-anchor="middle" font-size="14" fill="#1F2421" class="mono">${label}</text></g>`;
 
 /* ================= SIM 1 · TOPOLOGÍAS ================= */
+/* cursores: tijera para cortar y destornillador para reparar (32×32, punta arriba a la izquierda) */
+const CUR_SCIS=`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><g stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none"><path d="M2 7 25 20M7 2 20 25"/><circle cx="25" cy="20" r="4"/><circle cx="20" cy="25" r="4"/></g><g stroke-linecap="round" fill="none"><path d="M2 7 14 14M7 2 14 14" stroke="#5E6461" stroke-width="2.4"/><path d="M14 14 22 18.6M14 14 18.6 22" stroke="#B85D34" stroke-width="2.4"/><circle cx="25" cy="20" r="3.6" stroke="#B85D34" stroke-width="2.4" fill="#FFFFFF"/><circle cx="20" cy="25" r="3.6" stroke="#B85D34" stroke-width="2.4" fill="#FFFFFF"/></g><circle cx="14" cy="14" r="1.6" fill="#1F2421"/></svg>`;
+const CUR_DRIV=`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><g stroke="#FFFFFF" stroke-linecap="round" fill="none"><path d="M3 3 16 16" stroke-width="6"/><path d="M18 18 26.5 26.5" stroke-width="10"/></g><g stroke-linecap="round" fill="none"><path d="M3 3 16 16" stroke="#5E6461" stroke-width="2.6"/><path d="M3 3 6 6" stroke="#1F2421" stroke-width="3.6" stroke-linecap="butt"/><path d="M15.5 15.5 18.5 18.5" stroke="#1F2421" stroke-width="5" stroke-linecap="butt"/><path d="M19 19 26 26" stroke="#B85D34" stroke-width="7"/><path d="M21 22.5 22.5 21M23.5 25 25 23.5" stroke="#F3D9CC" stroke-width="1.2"/></g></svg>`;
+const curUrl=(svg,x,y,fb)=>`url("data:image/svg+xml,${encodeURIComponent(svg)}") ${x} ${y}, ${fb}`;
+const curImg=svg=>`<img src="data:image/svg+xml,${encodeURIComponent(svg)}" width="18" height="18" alt="" style="vertical-align:-4px;margin-right:4px">`;
+const escH=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 App.reg({id:"topologias",tema:1,order:1,icon:"🕸️",title:"Laboratorio de topologías",
  ce:["RA1.a","RA1.b","RA1.c","RA1.d"],
  goal:"Cómo se unen los equipos de una red (topología) y por qué hoy casi todas las redes locales son en estrella: compara cuántos cables necesita cada forma y qué pasa cuando algo se rompe.",
- how:["Elige una topología arriba: <b>bus</b>, <b>estrella</b>, <b>anillo</b> o <b>malla</b>.","Modo <b>Enviar</b>: pulsa un PC de origen y luego otro de destino. Verás viajar el mensaje.","Modo <b>Cortar</b>: pulsa un cable para cortarlo (o un equipo central para averiarlo). Vuelve a pulsar para repararlo.","Lee abajo qué ha pasado y por qué."],
+ how:["Elige una topología arriba: <b>bus</b>, <b>estrella</b>, <b>anillo</b> o <b>malla</b>.","Modo <b>Enviar</b>: pulsa un PC de origen y luego otro de destino. Verás viajar el sobre con el mensaje (puedes escribir tu propio texto) y se quedará en la pantalla del PC que lo recibe.","Modo <b>Cortar</b> (el ratón se convierte en tijera): pulsa un cable para cortarlo o el switch para averiarlo.","Modo <b>Reparar</b> (el ratón se convierte en destornillador): pulsa un cable cortado o el switch averiado para arreglarlo.","Lee abajo qué ha pasado y por qué."],
  missions:["Envía un mensaje en la topología en estrella.","En bus, envía un mensaje y fíjate en que la señal llega a TODOS los equipos.","En estrella, corta el cable de un solo PC y comprueba que los demás siguen comunicándose.","En bus, corta el cable troncal y comprueba que la red se parte.","En malla, corta 2 cables y consigue que el mensaje siga llegando por otro camino.","En estrella, avería el switch central: ¿quién se comunica ahora?"],
  key:`<p><b>Bus</b>: un cable común; todos oyen todo; un corte en el troncal tumba la red. <b>Anillo</b>: los datos dan la vuelta; un corte rompe el anillo. <b>Estrella</b>: cada equipo con su cable hasta el switch; un cable roto solo afecta a ese equipo, pero si cae el switch cae todo. <b>Malla</b>: muchos caminos, muy fiable y muy cara.</p><code class="f">Cables en malla completa = n·(n−1)/2</code><code class="f">Cables en estrella = n</code>`,
  render(el,api){
   el.innerHTML=`<div class="ctrls"><span class="lbl">Topología</span><div class="seg" id="tp"><button data-t="bus">Bus</button><button data-t="estrella" class="on">Estrella</button><button data-t="anillo">Anillo</button><button data-t="malla">Malla</button></div>
-   <span class="lbl">Modo</span><div class="seg" id="md"><button data-m="send" class="on">✉ Enviar</button><button data-m="cut">✂ Cortar / reparar</button></div><button class="btn" id="rst">↺ Reparar todo</button></div>
-   <svg id="sv" viewBox="0 0 900 470" style="width:100%;height:auto;touch-action:manipulation"></svg>
+   <span class="lbl">Modo</span><div class="seg" id="md"><button data-m="send" class="on">✉ Enviar</button><button data-m="cut">${curImg(CUR_SCIS)}Cortar</button><button data-m="fix">${curImg(CUR_DRIV)}Reparar</button></div><button class="btn" id="rst">↺ Reparar todo</button>
+   <span style="display:inline-flex;gap:8px;align-items:center"><span class="lbl">Texto</span><input type="text" id="msg" maxlength="24" placeholder="Hola desde PC…" style="width:170px" title="Texto del mensaje (si lo dejas vacío: «Hola desde» y el PC de origen)"></span></div>
+   <svg id="sv" viewBox="0 0 900 500" style="width:100%;height:auto;touch-action:manipulation"></svg>
    <div class="two" style="margin-top:8px"><div class="readout" id="stats"></div><div class="readout" id="pros"></div></div>
    <div class="explain" id="ex">Pulsa un PC de origen…</div>`;
-  const sv=el.querySelector("#sv");let topo="estrella",mode="send",cut=new Set(),failed=new Set(),src=null,busy=false;
+  const sv=el.querySelector("#sv");let topo="estrella",mode="send",cut=new Set(),failed=new Set(),src=null,busy=false,recv={};
   const P={};
   function build(){
    const N=[],E=[];// nodos: {id,x,y,pc}
@@ -41,14 +58,20 @@ App.reg({id:"topologias",tema:1,order:1,icon:"🕸️",title:"Laboratorio de top
    G=build();const by={};G.N.forEach(n=>by[n.id]=n);
    let s=`<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#C08A2B"/></marker></defs>`;
    G.E.forEach((e,i)=>{const a=by[e[0]],b=by[e[1]],k=e[0]+"-"+e[1],c=cut.has(k);const w=e[2]==="trunk"?9:5;
-    s+=`<g class="edge" data-k="${k}" style="cursor:${mode==="cut"?"pointer":"default"}"><line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="transparent" stroke-width="26"/>
+    s+=`<g class="edge" data-k="${k}" style="cursor:${mode==="send"?"default":"inherit"}"><line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="transparent" stroke-width="26"/>
     <line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${c?"#B8432F":e[2]==="trunk"?"#C08A2B":"#4C6A8C"}" stroke-width="${w}" stroke-dasharray="${c?"6 8":""}" stroke-linecap="round" ${e[2]==="ring"&&!c?'marker-mid="url(#ar)"':''}/>
     ${c?`<text x="${(a.x+b.x)/2}" y="${(a.y+b.y)/2+8}" text-anchor="middle" font-size="26" fill="#B8432F">✂</text>`:""}
     ${e[2]==="ring"&&!c?`<path d="M${(a.x+b.x)/2} ${(a.y+b.y)/2}" />`:""}</g>`});
    if(topo==="bus")s+=`<rect x="60" y="222" width="20" height="16" fill="#B8432F" rx="3"/><rect x="820" y="222" width="20" height="16" fill="#B8432F" rx="3"/><text x="70" y="260" font-size="11" fill="#C0392B" text-anchor="middle">terminador</text>`;
-   G.N.forEach(n=>{if(n.pc)s+=`<g class="node" data-id="${n.id}" style="cursor:pointer">${U.pcIcon(n.x,n.y,n.id,src===n.id?"#4F8A57":"#4C6A8C")}</g>`;
-    else if(n.hub){const f=failed.has(n.id);s+=`<g class="node hubn" data-id="${n.id}" style="cursor:pointer" transform="translate(${n.x} ${n.y})"><rect x="-55" y="-22" width="110" height="44" rx="8" fill="${f?"#F6E9E3":"#E9EDE8"}" stroke="${f?"#B8432F":"#4F8A57"}" stroke-width="2"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${-37+i*15}" cy="-6" r="3" fill="${f?"#552":"#4F8A57"}" class="${f?"":"blink"}" style="animation-delay:${i*.2}s"/>`).join("")}<text y="15" text-anchor="middle" font-size="13" fill="#1F2421" class="mono">${f?"AVERIADO":"SWITCH"}</text></g>`}});
+   const nc=mode==="send"?"pointer":"inherit";
+   G.N.forEach(n=>{if(n.pc){s+=`<g class="node" data-id="${n.id}" style="cursor:${nc}">${U.pcIcon(n.x,n.y,n.id,src===n.id?"#4F8A57":"#4C6A8C")}`;
+     const m=recv[n.id];if(m){// último mensaje recibido: sobre en la pantalla y bocadillo con el texto
+      const w=Math.round(m.text.length*7.3+18),up=n.y<230,y0=up?n.y-50:n.y+46,ty=up?n.y-22:n.y+42;
+      s+=`<g transform="translate(${n.x} ${n.y-4})">${U.envSvg("#B85D34",.5)}</g><g class="msg"><title>Mensaje de ${m.from}</title><path d="M-7 ${up?y0+22:y0}L0 ${ty}L7 ${up?y0+22:y0}Z" transform="translate(${n.x} 0)" fill="#FFFFFF" stroke="#B85D34" stroke-width="1.5"/><rect x="${n.x-w/2}" y="${y0}" width="${w}" height="22" rx="6" fill="#FFFFFF" stroke="#B85D34" stroke-width="1.5"/><path d="M${n.x-6} ${up?y0+21.2:y0+.8}H${n.x+6}" stroke="#FFFFFF" stroke-width="2"/><text x="${n.x}" y="${y0+15}" text-anchor="middle" font-size="12" fill="#1F2421" class="mono">${escH(m.text)}</text></g>`}
+     s+=`</g>`}
+    else if(n.hub){const f=failed.has(n.id);s+=`<g class="node hubn" data-id="${n.id}" style="cursor:${mode==="send"?"default":"inherit"}" transform="translate(${n.x} ${n.y})"><rect x="-55" y="-22" width="110" height="44" rx="8" fill="${f?"#F6E9E3":"#E9EDE8"}" stroke="${f?"#B8432F":"#4F8A57"}" stroke-width="2"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${-37+i*15}" cy="-6" r="3" fill="${f?"#552":"#4F8A57"}" class="${f?"":"blink"}" style="animation-delay:${i*.2}s"/>`).join("")}<text y="15" text-anchor="middle" font-size="13" fill="#1F2421" class="mono">${f?"AVERIADO":"SWITCH"}</text></g>`}});
    sv.innerHTML=s;stats();
+   sv.style.cursor=mode==="cut"?curUrl(CUR_SCIS,2,4,"crosshair"):mode==="fix"?curUrl(CUR_DRIV,2,2,"pointer"):"default";
   }
   function stats(){const nc=G.E.length,np=G.N.filter(n=>n.pc).length;
    el.querySelector("#stats").innerHTML=`Equipos: <b>${np}</b> · Cables: <b>${nc}</b>${topo==="malla"?` = ${np}·(${np}−1)/2`:""} · Cortados: <b class="${cut.size?"bad":""}">${cut.size}</b>`;
@@ -58,7 +81,9 @@ App.reg({id:"topologias",tema:1,order:1,icon:"🕸️",title:"Laboratorio de top
   function reach(s){const a=adj(),seen=new Set([s]),q=[s];while(q.length){const u=q.shift();(a[u]||[]).forEach(v=>{if(!seen.has(v)){seen.add(v);q.push(v)}})}return seen}
   const xy=id=>{const n=G.N.find(n=>n.id===id);return [n.x,n.y]};
   const ex=h=>el.querySelector("#ex").innerHTML=h;
-  async function send(s,d){busy=true;
+  const msgIn=el.querySelector("#msg");
+  function deliver(s,d,txt){recv[d]={from:s,text:txt};draw();return `<br>📩 En la pantalla de <b>${d}</b> queda: «${escH(txt)}».`}
+  async function send(s,d){busy=true;const txt=msgIn.value.trim()||`Hola desde ${s}`;
    if(topo==="anillo"&&cut.size){ex(`<b class="bad">✗ No llega.</b> En un anillo simple el mensaje (o el «testigo» que da permiso para hablar) tiene que dar la vuelta. Con un cable cortado <b>se para toda la red</b>.`);busy=false;return}
    const p=path(s,d);
    if(!p){const r=reach(s);ex(`<b class="bad">✗ El mensaje no llega a ${d}.</b> No hay ningún camino sano entre ${s} y ${d}. ${s} solo puede hablar con: ${[...r].filter(x=>x.startsWith("PC")&&x!==s).join(", ")||"nadie"}.`);
@@ -66,14 +91,14 @@ App.reg({id:"topologias",tema:1,order:1,icon:"🕸️",title:"Laboratorio de top
     if(topo==="bus"&&[...cut].some(k=>k.startsWith("T")&&k.split("-")[1].startsWith("T")))api.done(3);busy=false;return}
    if(topo==="bus"){// la señal se propaga por todo el bus
     const taps=G.N.filter(n=>n.tap),ti=+p[1].slice(1);const r=reach(s);
-    const proms=[];for(const t of taps){if(!r.has(t.id))continue;const tp=path(s,t.id);if(tp)proms.push(U.travel(sv,tp.map(xy),"#C08A2B",420,6))}
-    await Promise.all(proms);const proms2=[];G.N.filter(n=>n.pc&&n.id!==s&&r.has(n.id)).forEach(n=>{proms2.push(U.travel(sv,[xy("T"+(+n.id.slice(2)-1)),xy(n.id)],n.id===d?"#4F8A57":"#B8432F",300,6))});await Promise.all(proms2);
-    ex(`<b class="ok">✓ Llega a ${d}</b>, pero fíjate: la señal ha recorrido <b>todo el bus</b> y ha llegado a todos los equipos (en rojo los que la descartan porque no es para ellos). Por eso en bus el medio es compartido y, si dos hablan a la vez, chocan (colisión).`);api.done(1);
+    const proms=[];for(const t of taps){if(!r.has(t.id))continue;const tp=path(s,t.id);if(tp)proms.push(U.travelEnv(sv,tp.map(xy),"","#C08A2B",420,.7))}
+    await Promise.all(proms);const proms2=[];G.N.filter(n=>n.pc&&n.id!==s&&r.has(n.id)).forEach(n=>{proms2.push(U.travelEnv(sv,[xy("T"+(+n.id.slice(2)-1)),xy(n.id)],n.id===d?txt:"",n.id===d?"#4F8A57":"#B8432F",300,.7))});await Promise.all(proms2);
+    const dv=deliver(s,d,txt);ex(`<b class="ok">✓ Llega a ${d}</b>, pero fíjate: la señal ha recorrido <b>todo el bus</b> y ha llegado a todos los equipos (en rojo los que la descartan porque no es para ellos). Por eso en bus el medio es compartido y, si dos hablan a la vez, chocan (colisión).${dv}`);api.done(1);
     if(cut.size&&[...cut].some(k=>k.split("-")[1].startsWith("T"))){}
    }else{
-    await U.travel(sv,p.map(xy),"#4F8A57",380,8,"✉");
-    const via=p.slice(1,-1);
-    ex(`<b class="ok">✓ ${s} → ${d}</b> ${via.length?"pasando por "+via.join(" → "):"directamente"}. ${topo==="estrella"?"El switch envía el mensaje <b>solo</b> por el cable del destino.":""}${topo==="malla"&&cut.size?` Aunque hay ${cut.size} cable(s) cortado(s), la malla ha encontrado <b>otro camino</b>.`:""}${topo==="anillo"?" En el anillo los datos circulan siempre en el mismo sentido (flechas).":""}`);
+    await U.travelEnv(sv,p.map(xy),txt,"#B85D34",380);
+    const via=p.slice(1,-1),dv=deliver(s,d,txt);
+    ex(`<b class="ok">✓ ${s} → ${d}</b> ${via.length?"pasando por "+via.join(" → "):"directamente"}. ${topo==="estrella"?"El switch envía el mensaje <b>solo</b> por el cable del destino.":""}${topo==="malla"&&cut.size?` Aunque hay ${cut.size} cable(s) cortado(s), la malla ha encontrado <b>otro camino</b>.`:""}${topo==="anillo"?" En el anillo los datos circulan siempre en el mismo sentido (flechas).":""}${dv}`);
     if(topo==="estrella")api.done(0);
     if(topo==="estrella"&&cut.size===1&&!failed.size)api.done(2);
     if(topo==="malla"&&cut.size>=2)api.done(4);
@@ -81,11 +106,13 @@ App.reg({id:"topologias",tema:1,order:1,icon:"🕸️",title:"Laboratorio de top
    busy=false}
   sv.addEventListener("click",e=>{if(busy)return;
    const ed=e.target.closest(".edge"),nd=e.target.closest(".node");
-   if(mode==="cut"){if(nd&&nd.classList.contains("hubn")){const id=nd.dataset.id;failed.has(id)?failed.delete(id):failed.add(id);ex(failed.has(id)?"⚠ Has averiado el switch. Cambia a <b>Enviar</b> y prueba a mandar un mensaje.":"Switch reparado.");draw();return}
-    if(ed){const k=ed.dataset.k;cut.has(k)?cut.delete(k):cut.add(k);ex(cut.has(k)?"✂ Cable cortado. Cambia a <b>Enviar</b> para ver el efecto.":"Cable reparado.");draw()}return}
+   if(mode==="cut"){if(nd&&nd.classList.contains("hubn")){const id=nd.dataset.id;if(failed.has(id))ex("El switch ya está averiado. Para arreglarlo usa <b>Reparar</b>.");else{failed.add(id);ex("⚠ Has averiado el switch. Cambia a <b>Enviar</b> y prueba a mandar un mensaje.");draw()}return}
+    if(ed){const k=ed.dataset.k;if(cut.has(k))ex("Ese cable ya está cortado. Para arreglarlo usa <b>Reparar</b>.");else{cut.add(k);ex("✂ Cable cortado. Cambia a <b>Enviar</b> para ver el efecto.");draw()}}return}
+   if(mode==="fix"){if(nd&&nd.classList.contains("hubn")){const id=nd.dataset.id;if(!failed.has(id))ex("El switch funciona bien: no hay nada que reparar.");else{failed.delete(id);ex("🔧 Switch reparado.");draw()}return}
+    if(ed){const k=ed.dataset.k;if(!cut.has(k))ex("Ese cable está sano. Pulsa uno <b>cortado</b> (rojo y discontinuo).");else{cut.delete(k);ex("🔧 Cable reparado.");draw()}}return}
    if(nd&&nd.dataset.id.startsWith("PC")){const id=nd.dataset.id;if(!src){src=id;draw();ex(`Origen: <b>${id}</b>. Ahora pulsa el PC de destino.`)}else if(src===id){src=null;draw()}else{const s=src;src=null;draw();send(s,id)}}});
-  el.querySelector("#tp").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;el.querySelectorAll("#tp button").forEach(x=>x.classList.toggle("on",x===b));topo=b.dataset.t;cut.clear();failed.clear();src=null;draw();ex({bus:"Topología en <b>bus</b>: todos los equipos cuelgan de un mismo cable (troncal, en ámbar) con terminadores en los extremos.",estrella:"Topología en <b>estrella</b>: cada PC tiene su propio cable hasta un equipo central (switch). Es la de las redes locales actuales.",anillo:"Topología en <b>anillo</b>: cada equipo se une al siguiente y los datos dan la vuelta en un sentido.",malla:"Topología en <b>malla</b>: todos unidos con todos. Se usa entre routers de operadores, donde no puede fallar nada."}[topo])});
-  el.querySelector("#md").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;el.querySelectorAll("#md button").forEach(x=>x.classList.toggle("on",x===b));mode=b.dataset.m;src=null;draw();ex(mode==="cut"?"Modo <b>cortar</b>: pulsa un cable para cortarlo o el switch para averiarlo.":"Modo <b>enviar</b>: pulsa un PC de origen y otro de destino.")});
+  el.querySelector("#tp").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;el.querySelectorAll("#tp button").forEach(x=>x.classList.toggle("on",x===b));topo=b.dataset.t;cut.clear();failed.clear();recv={};src=null;draw();ex({bus:"Topología en <b>bus</b>: todos los equipos cuelgan de un mismo cable (troncal, en ámbar) con terminadores en los extremos.",estrella:"Topología en <b>estrella</b>: cada PC tiene su propio cable hasta un equipo central (switch). Es la de las redes locales actuales.",anillo:"Topología en <b>anillo</b>: cada equipo se une al siguiente y los datos dan la vuelta en un sentido.",malla:"Topología en <b>malla</b>: todos unidos con todos. Se usa entre routers de operadores, donde no puede fallar nada."}[topo])});
+  el.querySelector("#md").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;el.querySelectorAll("#md button").forEach(x=>x.classList.toggle("on",x===b));mode=b.dataset.m;src=null;draw();ex(mode==="cut"?"Modo <b>cortar</b> ✂: pulsa un cable para cortarlo o el switch para averiarlo.":mode==="fix"?"Modo <b>reparar</b> 🔧: pulsa un cable cortado o el switch averiado para arreglarlo.":"Modo <b>enviar</b>: pulsa un PC de origen y otro de destino.")});
   el.querySelector("#rst").onclick=()=>{cut.clear();failed.clear();draw();ex("Todo reparado.")};
   draw();
  }});
