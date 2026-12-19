@@ -96,7 +96,7 @@ App.reg({id:"voip",tema:7,order:2,icon:"🌐",title:"Voz sobre IP: cuánto ocupa
   api.loop(dt=>{acc+=dt*Math.min(n,30)*1.2;while(acc>1){acc--;pkts.push({x:0,y:30+Math.random()*60,c:["#4F8A57","#4C6A8C","#C08A2B","#7D5A8C"][pkts.length%4],drop:over&&Math.random()<Math.min(.6,(n*1-up/((C[cod]*pt/8+40)*8*(1000/pt)/1000))/n)})}
    pkts.forEach(p=>p.x+=dt*260);pkts=pkts.filter(p=>p.x<860);
    let s=`<rect x="0" y="20" width="860" height="80" rx="40" fill="#FBFAF7" stroke="${over?"#B8432F":"#CFCBC1"}" stroke-width="3"/>`;
-   pkts.forEach(p=>{if(p.drop&&p.x>430){const yy=p.y+(p.x-430)*.4;s+=`<rect x="${p.x}" y="${yy}" width="14" height="8" rx="2" fill="#B8432F" opacity="${Math.max(0,1-(p.x-430)/300)}"/>`}else s+=`<rect x="${p.x}" y="${p.y}" width="14" height="8" rx="2" fill="${p.c}"/>`});
+   pkts.forEach(p=>{if(p.drop&&p.x>430){const yy=p.y+(p.x-430)*.4;s+=`<g transform="translate(${p.x} ${yy})" opacity="${Math.max(0,1-(p.x-430)/300)}"><rect width="16" height="11" rx="1.5" fill="#FFFFFF" stroke="#B8432F" stroke-width="1.6"/><path d="M1 1 8 6.5 15 1" fill="none" stroke="#B8432F" stroke-width="1.4" stroke-linejoin="round"/></g>`}else s+=`<g transform="translate(${p.x} ${p.y})"><rect width="16" height="11" rx="1.5" fill="#FFFFFF" stroke="${p.c}" stroke-width="1.6"/><path d="M1 1 8 6.5 15 1" fill="none" stroke="${p.c}" stroke-width="1.4" stroke-linejoin="round"/></g>`});
    s+=`<text x="12" y="15" fill="#696C69" font-size="12">centralita →</text><text x="848" y="15" text-anchor="end" fill="#696C69" font-size="12">→ operador SIP</text>`;if(over)s+=`<text x="430" y="116" text-anchor="middle" fill="#B8432F" font-size="13" font-weight="700">¡paquetes perdidos!</text>`;pipe.innerHTML=s});
  }});
 })();

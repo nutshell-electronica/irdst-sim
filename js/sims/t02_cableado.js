@@ -19,7 +19,8 @@ App.reg({id:"crimpado",tema:2,order:1,icon:"🔧",title:"Crimpa el RJ-45 y pása
   /* --- montar --- */
   const ends={A:Array(8).fill(null),B:Array(8).fill(null)};let cur="A",pick=null;
   pm.innerHTML=`<div class="ctrls"><span class="lbl">Extremo</span><div class="seg" id="es"><button data-e="A" class="on">Extremo A</button><button data-e="B">Extremo B</button></div>
-   <button class="btn" id="cheat">👁 Ver norma</button><button class="btn" id="clr">Vaciar extremo</button><button class="btn pri" id="test">⚡ Probar con el tester</button></div>
+   <button class="btn" id="cheat" aria-expanded="false">👁 Ver norma</button><button class="btn" id="clr">Vaciar extremo</button><button class="btn pri" id="test">⚡ Probar con el tester</button></div>
+   <div id="chuleta" hidden style="margin-bottom:12px;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:#FFFFFF;font-size:14px;line-height:1.5"></div>
    <div class="two"><div><div class="lbl">Paleta de hilos (pulsa uno)</div><svg id="pal" viewBox="0 0 420 170" style="width:100%"></svg></div>
    <div><div class="lbl" id="lblc">Conector del extremo A</div><svg id="con" viewBox="0 0 420 230" style="width:100%"></svg></div></div>
    <svg id="tst" viewBox="0 0 860 200" style="width:100%;margin-top:8px"></svg><div class="explain" id="ex">Empieza por el extremo A. Consejo: la norma más usada es la <b>T568B</b>.</div>`;
@@ -38,7 +39,13 @@ App.reg({id:"crimpado",tema:2,order:1,icon:"🔧",title:"Crimpa el RJ-45 y pása
   pm.querySelector("#con").onclick=e=>{const g=e.target.closest(".slot");if(!g)return;const i=+g.dataset.i;if(ends[cur][i]&&!pick){ends[cur][i]=null;after();return}if(!pick){const fi=ends[cur].indexOf(null);ex("Primero elige un hilo de la paleta.");return}place(i)};
   pm.querySelector("#es").onclick=e=>{const b=e.target.closest("button");if(!b)return;pm.querySelectorAll("#es button").forEach(x=>x.classList.toggle("on",x===b));cur=b.dataset.e;pick=null;drawPal();drawCon()};
   pm.querySelector("#clr").onclick=()=>{ends[cur]=Array(8).fill(null);after()};
-  pm.querySelector("#cheat").onclick=()=>ex(`<b>T568B</b>: ${NORM.T568B.map((w,i)=>(i+1)+" "+W[w].n).join(" · ")}<br><b>T568A</b>: ${NORM.T568A.map((w,i)=>(i+1)+" "+W[w].n).join(" · ")}`);
+  /* chuleta de las normas: se abre justo debajo del botón (antes iba al texto de abajo y en el móvil no se veía) */
+  const swatch=(w,x,y)=>{const d=W[w];return `<rect x="${x}" y="${y}" width="30" height="34" rx="5" fill="${d.s?"#F2F2F2":d.c}" stroke="#CFCBC1"/>${d.s?[4,15,26].map(k=>`<rect x="${x}" y="${y+k}" width="30" height="5" fill="${d.c}"/>`).join(""):""}`};
+  const normRow=n=>`<g><text x="0" y="22" font-size="15" font-weight="700" fill="#1F2421">${n}</text>${NORM[n].map((w,i)=>`${swatch(w,80+i*44,0)}<text x="${95+i*44}" y="50" text-anchor="middle" font-size="12" fill="#1F2421" class="mono">${i+1}</text>`).join("")}</g>`;
+  pm.querySelector("#chuleta").innerHTML=`<svg viewBox="-4 -4 440 148" style="width:100%;max-width:520px;display:block">${normRow("T568B")}<g transform="translate(0 80)">${normRow("T568A")}</g></svg>
+   <div style="margin-top:6px">${Object.keys(NORM).map(n=>`<b>${n}</b>: ${NORM[n].map((w,i)=>(i+1)+" "+W[w].n).join(" · ")}`).join("<br>")}</div>
+   <p class="note" style="margin:6px 0 0">Pin 1 a la izquierda, con los contactos dorados arriba y la pestaña hacia abajo. La A cambia naranja ↔ verde respecto a la B.</p>`;
+  pm.querySelector("#cheat").onclick=e=>{const c=pm.querySelector("#chuleta"),b=e.currentTarget;c.hidden=!c.hidden;b.setAttribute("aria-expanded",String(!c.hidden));b.textContent=c.hidden?"👁 Ver norma":"🙈 Ocultar norma";if(!c.hidden)c.scrollIntoView({block:"nearest",behavior:"smooth"})};
   function drawTester(svg,map,lit){// map[i] = lista de pines remotos que se encienden al probar el pin i
    let s=`<rect x="20" y="20" width="300" height="160" rx="16" fill="#D6D2CA" stroke="#4C6A8C"/><text x="170" y="48" text-anchor="middle" fill="#1F2421" font-size="15" font-weight="600">TESTER · unidad principal</text>
    <rect x="540" y="20" width="300" height="160" rx="16" fill="#D6D2CA" stroke="#4F8A57"/><text x="690" y="48" text-anchor="middle" fill="#1F2421" font-size="15" font-weight="600">unidad remota</text>
