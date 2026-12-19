@@ -76,7 +76,7 @@ button{font:inherit}
 .shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
 .shead h1{font-size:clamp(26px,3vw,38px)}
 .slay{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
-.stage{background:#FBFAF7;border:1px solid var(--ln);border-radius:8px;padding:16px;min-height:520px;position:relative}
+.stage{background:#FBFAF7;border:1px solid var(--ln);border-radius:8px;padding:16px;min-height:520px;position:relative;min-width:0}
 .side{display:flex;flex-direction:column;gap:12px;position:sticky;top:70px}
 .box{background:var(--card);border:1px solid var(--ln);border-radius:6px;padding:10px 14px;font-size:14.5px;color:var(--tx2)}
 .box summary{cursor:pointer;font:600 15px var(--fh);color:var(--tx);list-style:none;display:flex;justify-content:space-between}
